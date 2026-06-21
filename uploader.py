@@ -243,7 +243,7 @@ def main() -> None:
         print(f"WARNING: {WORDS_JSON} is empty or missing — image upload pass will have nothing to do.")
 
     with sync_playwright() as pw:
-        browser = pw.chromium.launch(headless=not headed)
+        browser = pw.chromium.launch(channel="msedge", headless=not headed)
 
         context, page = load_or_create_session(browser, QUIZLET_EMAIL, QUIZLET_PASSWORD)
 
