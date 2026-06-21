@@ -1,0 +1,6 @@
+data/images/
+data/words.json
+__pycache__/
+.venv/
+*.pyc
+.env
