@@ -53,7 +53,9 @@ Plans:
   3. `data/words.csv` exists after translation completes, with columns: English, Vietnamese, image path
   4. The translator retries on rate-limit errors with exponential backoff and does not crash on transient failures
 
-**Plans**: TBD
+**Plans:** 1 plan
+Plans:
+- [ ] 02-01-PLAN.md — Site enrichment pass (pos + definition via Playwright), offline dictionary lookup (Vietnamese translation), CSV export
 
 ### Phase 3: Quizlet Uploader
 
