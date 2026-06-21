@@ -33,7 +33,7 @@ Plan: 2 of 2
 Status: Phase complete — ready for verification
 Last activity: 2026-06-21 — Phase 01 execution started
 
-Progress: [░░░░░░░░░░] 0%
+Progress: [██░░░░░░░░] 25% (Phase 1 complete — 2/2 plans)
 
 ## Performance Metrics
 
@@ -79,7 +79,7 @@ None yet.
 ### Blockers/Concerns
 
 - Phase 3 (Quizlet Uploader): Requires Quizlet Plus subscription for image upload — verify manually before starting Phase 3
-- Phase 1 (Scraper): Exact DOM selectors on essentialenglish.review are unconfirmed — confirm via Playwright spike before building 30-unit loop
+- Phase 1 (Scraper): DOM selectors confirmed via recon.py (01-01) — RESOLVED
 
 ## Deferred Items
 
