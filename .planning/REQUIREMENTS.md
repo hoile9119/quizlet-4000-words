@@ -15,9 +15,9 @@
 
 ### Translation
 
-- [ ] **TRAN-01**: Tool translates each English word to Vietnamese using deep-translator (Google Translate backend)
-- [ ] **TRAN-02**: Translations are written back to `data/words.json` per-word so partial translation runs resume correctly
-- [ ] **TRAN-03**: Translation uses batch requests with exponential backoff and retry on rate-limit errors
+- [x] **TRAN-01**: Tool translates each English word to Vietnamese using deep-translator (Google Translate backend)
+- [x] **TRAN-02**: Translations are written back to `data/words.json` per-word so partial translation runs resume correctly
+- [x] **TRAN-03**: Translation uses batch requests with exponential backoff and retry on rate-limit errors
 
 ### Quizlet Upload
 
@@ -29,7 +29,7 @@
 
 ### Output & Reliability
 
-- [ ] **OUTP-01**: Tool exports a CSV backup of all words (English, Vietnamese, image path) after scraping and translation complete
+- [x] **OUTP-01**: Tool exports a CSV backup of all words (English, Vietnamese, image path) after scraping and translation complete
 - [ ] **OUTP-02**: Tool is runnable end-to-end with a single command (`python main.py`)
 - [ ] **OUTP-03**: Tool supports `--stage scrape|translate|upload` flag to run individual pipeline stages independently
 
@@ -70,15 +70,15 @@
 | SCRP-03 | Phase 1 | Complete |
 | SCRP-04 | Phase 1 | Complete |
 | SCRP-05 | Phase 1 | Complete |
-| TRAN-01 | Phase 2 | Pending |
-| TRAN-02 | Phase 2 | Pending |
-| TRAN-03 | Phase 2 | Pending |
+| TRAN-01 | Phase 2 | Complete |
+| TRAN-02 | Phase 2 | Complete |
+| TRAN-03 | Phase 2 | Complete |
 | QUIZ-01 | Phase 3 | Pending |
 | QUIZ-02 | Phase 3 | Pending |
 | QUIZ-03 | Phase 3 | Pending |
 | QUIZ-04 | Phase 3 | Pending |
 | QUIZ-05 | Phase 3 | Pending |
-| OUTP-01 | Phase 2 | Pending |
+| OUTP-01 | Phase 2 | Complete |
 | OUTP-02 | Phase 4 | Pending |
 | OUTP-03 | Phase 4 | Pending |
 

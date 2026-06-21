@@ -14,7 +14,7 @@ A four-phase sequential pipeline: scrape all 600 words and images from essential
 Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Scraper** - Discover all 30 units, extract words and images, write data/words.json checkpoint (completed 2026-06-21)
-- [ ] **Phase 2: Translator** - Batch translate to Vietnamese with backoff, export CSV backup
+- [x] **Phase 2: Translator** - Batch translate to Vietnamese with backoff, export CSV backup (completed 2026-06-21)
 - [ ] **Phase 3: Quizlet Uploader** - Playwright login + session persistence, create set, upload all cards with images
 - [ ] **Phase 4: CLI Wiring** - main.py with --stage flag, end-to-end single command
 
@@ -53,9 +53,10 @@ Plans:
   3. `data/words.csv` exists after translation completes, with columns: English, Vietnamese, image path
   4. The translator retries on rate-limit errors with exponential backoff and does not crash on transient failures
 
-**Plans:** 1 plan
+**Plans:** 1/1 plans complete
 Plans:
-- [ ] 02-01-PLAN.md — Site enrichment pass (pos + definition via Playwright), offline dictionary lookup (Vietnamese translation), CSV export
+
+- [x] 02-01-PLAN.md — Site enrichment pass (pos + definition via Playwright), offline dictionary lookup (Vietnamese translation), CSV export
 
 ### Phase 3: Quizlet Uploader
 
@@ -95,6 +96,6 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Scraper | 2/2 | Complete    | 2026-06-21 |
-| 2. Translator | 0/TBD | Not started | - |
+| 2. Translator | 1/1 | Complete    | 2026-06-21 |
 | 3. Quizlet Uploader | 0/TBD | Not started | - |
 | 4. CLI Wiring | 0/TBD | Not started | - |
