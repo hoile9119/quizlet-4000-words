@@ -5,10 +5,10 @@ milestone_name: milestone
 current_phase: 3
 current_phase_name: Quizlet Uploader
 status: executing
-stopped_at: Phase 2 context gathered
-last_updated: "2026-06-21T12:53:16.847Z"
+stopped_at: Phase 2 complete — ready to discuss/plan Phase 3
+last_updated: "2026-06-21T17:30:00.000Z"
 last_activity: 2026-06-21
-last_activity_desc: Phase 02 complete, transitioned to Phase 3
+last_activity_desc: Phase 02 complete — translator.py built, 600 words enriched, data/words.csv exported
 progress:
   total_phases: 4
   completed_phases: 2
@@ -24,16 +24,16 @@ progress:
 See: .planning/PROJECT.md (updated 2026-06-21)
 
 **Core value:** Every word from Book 1 becomes a Quizlet card with image and Vietnamese translation — zero manual effort.
-**Current focus:** Phase 02 — translator
+**Current focus:** Phase 03 — Quizlet Uploader (next)
 
 ## Current Position
 
 Phase: 3 — Quizlet Uploader
-Plan: Not started
-Status: Executing Phase 02
-Last activity: 2026-06-21 — Phase 02 complete, transitioned to Phase 3
+Plan: Not started (pending discuss/plan)
+Status: Phase 02 complete — awaiting Phase 03 start
+Last activity: 2026-06-21 — translator.py built, 600 words enriched with pos/definition/translation, data/words.csv exported
 
-Progress: [██░░░░░░░░] 25% (Phase 1 complete — 2/2 plans)
+Progress: [████░░░░░░] 50% (Phase 1 + 2 complete — 3/3 plans)
 
 ## Performance Metrics
 
@@ -66,12 +66,15 @@ Progress: [██░░░░░░░░] 25% (Phase 1 complete — 2/2 plans)
 Decisions are logged in PROJECT.md Key Decisions table.
 Recent decisions affecting current work:
 
-- Init: Use `deep-translator` over `googletrans` — no httpx pinning conflict, supports `translate_batch()`
 - Init: Playwright for both scraping and Quizlet — one library handles JS SPA + browser automation
 - Init: `data/words.json` as shared state bus — field presence signals stage completion
-- [Phase ?]: Per-word resume key = word text only (Book 1 words are unique across all 30 units)
-- [Phase ?]: Incremental save after each unit (not each word) balances crash-safety and I/O overhead
-- [Phase ?]: polite_delay() before every image download to pace the bulk of requests (not just between unit page loads)
+- Phase 1: Per-word resume key = word text only (Book 1 words are unique across all 30 units)
+- Phase 1: Incremental save after each unit (not each word) balances crash-safety and I/O overhead
+- Phase 1: polite_delay() before every image download to pace the bulk of requests
+- Phase 2: Offline dictionary (kaikki.org JSONL) replaced deep-translator — no network calls, no rate limits
+- Phase 2: Hardcoded 'single' → 'đơn lẻ' (not in dictionary — D-02)
+- Phase 2: Two-pass resume — pos field presence skips enrichment, translation field presence skips lookup
+- Phase 2: POS mapping: v→verb, n→noun, adj→adj, adv→adv, unknown→noun fallback
 
 ### Pending Todos
 
@@ -90,7 +93,11 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-06-21T09:38:25.348Z
-Stopped at: Phase 2 context gathered
-Resume file: 
-.planning/phases/02-translator/02-CONTEXT.md
+Last session: 2026-06-21T17:30:00.000Z
+Stopped at: Phase 2 complete — ready to discuss/plan Phase 3
+Resume with:
+  /gsd-discuss-phase 3   (recommended — discuss Quizlet uploader before planning)
+  /gsd-plan-phase 3      (skip discuss, go straight to planning)
+
+Key blocker before Phase 3:
+  Verify Quizlet Plus subscription supports image upload — this was flagged as HIGH risk in PROJECT.md
