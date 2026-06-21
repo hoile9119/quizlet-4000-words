@@ -49,7 +49,7 @@ SESSION_FILE = DATA_DIR / "quizlet_session.json"
 SET_NAME = "4000 Essential English Words — Book 1"
 
 QUIZLET_HOME = "https://quizlet.com/latest"
-QUIZLET_LOGIN_URL = "https://quizlet.com/en-gb/login"
+QUIZLET_LOGIN_URL = "https://quizlet.com/login"
 
 # ---------------------------------------------------------------------------
 # Credentials loading — QUIZ-01, T-03-01 mitigation
@@ -145,7 +145,7 @@ def login(page, email: str, password: str) -> None:
     form has accessible labels; fall back to attribute selectors otherwise.
     """
     print(f"Logging in to Quizlet as {email} ...")
-    page.goto(QUIZLET_LOGIN_URL, wait_until="networkidle", timeout=30_000)
+    page.goto(QUIZLET_LOGIN_URL, wait_until="domcontentloaded", timeout=30_000)
 
     # Fill credentials using accessible label selectors first, fall back to
     # name-attribute selectors which are stable on Quizlet's login form.
@@ -197,7 +197,7 @@ def load_or_create_session(browser, email: str, password: str):
         context = browser.new_context(storage_state=str(SESSION_FILE))
         page = context.new_page()
         try:
-            page.goto(QUIZLET_HOME, wait_until="networkidle", timeout=30_000)
+            page.goto(QUIZLET_HOME, wait_until="domcontentloaded", timeout=30_000)
         except Exception as exc:
             print(f"  [load_or_create_session] Navigation error: {exc}", file=sys.stderr)
             context.close()
