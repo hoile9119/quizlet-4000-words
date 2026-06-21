@@ -30,7 +30,10 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. Re-running the scraper skips already-scraped units without making new network requests
   4. The scraper discovers all 30 unit URLs from the index page — no hardcoded unit slugs exist in the code
   5. No more than 2 seconds elapse between consecutive page loads and image downloads
-**Plans**: TBD
+**Plans:** 2 plans
+Plans:
+- [ ] 01-01-PLAN.md — Walking skeleton: scaffold + recon.py selector diagnostic + first-unit end-to-end scrape (discover index, words+images, words.json)
+- [ ] 01-02-PLAN.md — Scale to all 30 units: per-word resume, 1–2s polite delays, skip-and-log failure handling with end-of-run summary
 
 ### Phase 2: Translator
 **Goal**: Every word in data/words.json has a Vietnamese translation and a CSV backup exists
