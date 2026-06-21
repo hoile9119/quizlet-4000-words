@@ -7,6 +7,7 @@ A four-phase sequential pipeline: scrape all 600 words and images from essential
 ## Phases
 
 **Phase Numbering:**
+
 - Integer phases (1, 2, 3): Planned milestone work
 - Decimal phases (2.1, 2.2): Urgent insertions (marked with INSERTED)
 
@@ -20,55 +21,68 @@ Decimal phases appear between their surrounding integers in numeric order.
 ## Phase Details
 
 ### Phase 1: Scraper
+
 **Goal**: All 600 words and their images are available locally in a resumable checkpoint file
 **Mode:** mvp
 **Depends on**: Nothing (first phase)
 **Requirements**: SCRP-01, SCRP-02, SCRP-03, SCRP-04, SCRP-05
 **Success Criteria** (what must be TRUE):
+
   1. Running the scraper produces `data/words.json` containing ~600 entries, each with an English word and image URL
   2. Each word's image file exists on disk under `data/images/` and is a valid PNG
   3. Re-running the scraper skips already-scraped units without making new network requests
   4. The scraper discovers all 30 unit URLs from the index page — no hardcoded unit slugs exist in the code
   5. No more than 2 seconds elapse between consecutive page loads and image downloads
-**Plans:** 2 plans
+
+**Plans:** 1/2 plans executed
 Plans:
-- [ ] 01-01-PLAN.md — Walking skeleton: scaffold + recon.py selector diagnostic + first-unit end-to-end scrape (discover index, words+images, words.json)
+
+- [x] 01-01-PLAN.md — Walking skeleton: scaffold + recon.py selector diagnostic + first-unit end-to-end scrape (discover index, words+images, words.json)
 - [ ] 01-02-PLAN.md — Scale to all 30 units: per-word resume, 1–2s polite delays, skip-and-log failure handling with end-of-run summary
 
 ### Phase 2: Translator
+
 **Goal**: Every word in data/words.json has a Vietnamese translation and a CSV backup exists
 **Mode:** mvp
 **Depends on**: Phase 1
 **Requirements**: TRAN-01, TRAN-02, TRAN-03, OUTP-01
 **Success Criteria** (what must be TRUE):
+
   1. Running the translator populates a `translation` field on every entry in `data/words.json`
   2. Re-running the translator skips words that already have a `translation` field — no duplicate API calls
   3. `data/words.csv` exists after translation completes, with columns: English, Vietnamese, image path
   4. The translator retries on rate-limit errors with exponential backoff and does not crash on transient failures
+
 **Plans**: TBD
 
 ### Phase 3: Quizlet Uploader
+
 **Goal**: One Quizlet set named "4000 Essential English Words — Book 1" exists with all ~600 cards, each containing the English word, Vietnamese translation, and attached image
 **Mode:** mvp
 **Depends on**: Phase 2
 **Requirements**: QUIZ-01, QUIZ-02, QUIZ-03, QUIZ-04, QUIZ-05
 **Success Criteria** (what must be TRUE):
+
   1. The uploader logs into Quizlet using credentials from `.env` and creates a set named "4000 Essential English Words — Book 1"
   2. Each card in the set has: English word as term, Vietnamese translation as definition, and the downloaded image attached
   3. `data/quizlet_session.json` is written after first login — a second run skips the login step entirely
   4. A failed upload run resumes from the last successful card without duplicating already-uploaded cards
+
 **Plans**: TBD
 **UI hint**: yes
 
 ### Phase 4: CLI Wiring
+
 **Goal**: The entire pipeline runs end-to-end with a single command, and each stage can be invoked independently
 **Mode:** mvp
 **Depends on**: Phase 3
 **Requirements**: OUTP-02, OUTP-03
 **Success Criteria** (what must be TRUE):
+
   1. `python main.py` runs all three stages in sequence (scrape → translate → upload) without additional flags
   2. `python main.py --stage scrape` runs only the scraping stage; `--stage translate` runs only translation; `--stage upload` runs only upload
   3. Running `python main.py` on a fully-complete data directory completes without errors and without re-doing any work
+
 **Plans**: TBD
 
 ## Progress
@@ -78,7 +92,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Scraper | 0/TBD | Not started | - |
+| 1. Scraper | 1/2 | In Progress|  |
 | 2. Translator | 0/TBD | Not started | - |
 | 3. Quizlet Uploader | 0/TBD | Not started | - |
 | 4. CLI Wiring | 0/TBD | Not started | - |
