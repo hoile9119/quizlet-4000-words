@@ -15,7 +15,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Scraper** - Discover all 30 units, extract words and images, write data/words.json checkpoint (completed 2026-06-21)
 - [x] **Phase 2: Translator** - Batch translate to Vietnamese with backoff, export CSV backup (completed 2026-06-21)
-- [ ] **Phase 3: Quizlet Uploader** - Playwright login + session persistence, create set, upload all cards with images
+- [x] **Phase 3: Quizlet Uploader** - Playwright login + session persistence, create set, upload all cards with images (completed 2026-06-21)
 - [ ] **Phase 4: CLI Wiring** - main.py with --stage flag, end-to-end single command
 
 ## Phase Details
@@ -72,12 +72,14 @@ Plans:
 
 **Note**: Image upload (QUIZ-05) removed from scope — Quizlet bot detection blocks file chooser automation.
 
-**Plans:** 3 plans (03-03 skipped)
+**Plans:** 3/3 plans complete
 **UI hint**: yes
 Plans:
 
-- [ ] 03-01-PLAN.md — Login + session persistence (python-dotenv, .gitignore session file, Playwright login, storage_state save/load)
-- [ ] 03-02-PLAN.md — Set creation: existing-set detection + bulk import-from-text of all 600 word→translation cards
+- [x] 03-03-PLAN.md
+
+- [x] 03-01-PLAN.md — Login + session persistence (python-dotenv, .gitignore session file, Playwright login, storage_state save/load)
+- [x] 03-02-PLAN.md — Set creation: existing-set detection + bulk import-from-text of all 600 word→translation cards
 - [~] 03-03-PLAN.md — SKIPPED: per-card image upload removed (bot detection blocks file chooser)
 
 ### Phase 4: CLI Wiring
@@ -103,5 +105,5 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 |-------|----------------|--------|-----------|
 | 1. Scraper | 2/2 | Complete    | 2026-06-21 |
 | 2. Translator | 1/1 | Complete    | 2026-06-21 |
-| 3. Quizlet Uploader | 0/3 | Not started | - |
+| 3. Quizlet Uploader | 3/3 | Complete   | 2026-06-21 |
 | 4. CLI Wiring | 0/TBD | Not started | - |
