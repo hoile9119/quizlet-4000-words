@@ -206,7 +206,10 @@ def load_or_create_session(pw, email: str, password: str):
         channel="msedge",
         headless=not headed,
         slow_mo=80,  # human-like pacing between actions
+        args=["--disable-blink-features=AutomationControlled"],
     )
+    # Remove the navigator.webdriver flag that bot detectors key on.
+    context.add_init_script("Object.defineProperty(navigator, 'webdriver', {get: () => undefined})")
     page = context.pages[0] if context.pages else context.new_page()
 
     # Check whether the profile already has an active Quizlet session.

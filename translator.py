@@ -45,7 +45,7 @@ SITE_ROOT = "https://www.essentialenglish.review"
 
 DATA_DIR = Path("data")
 WORDS_JSON = Path("data/words.json")
-DICT_JSONL = Path("data/kaikki.org-dictionary-TiếngAnh.jsonl")
+EN_DICT_JSONL = Path("data/kaikki.org-dictionary-TiếngAnh.jsonl")
 WORDS_CSV = Path("data/words.csv")
 
 # Part-of-speech abbreviation mapping (site → dictionary pos field) — D-05
@@ -228,108 +228,214 @@ def scrape_unit_meta(page: Page, unit_url: str) -> list[dict]:
 # Dictionary lookup pass: offline Vietnamese translation
 # ---------------------------------------------------------------------------
 
-def load_dictionary() -> dict[str, list[dict]]:
+_GLOSS_PAREN_RE = re.compile(r"\s*\([^)]*\)")
+
+
+def build_en_vn_index(dict_path: Path) -> dict[str, list[dict]]:
     """
-    Read data/kaikki.org-dictionary-TiếngAnh.jsonl once into memory.
+    Read kaikki.org-dictionary-TiếngAnh.jsonl and build a direct lookup index.
 
-    Builds dict[str, list[dict]] keyed by lowercase word. Each value is a list
-    of {pos: str, glosses: list[str]} dicts extracted from the raw entry.
-
-    Malformed JSON lines are logged and skipped (T-02-03 mitigation).
-
-    Returns the completed index.
+    Maps lowercase(word) → list of {pos, glosses: [str]} where glosses are
+    the Vietnamese translation strings from each sense.
     """
-    if not DICT_JSONL.exists():
-        print(f"ERROR: Dictionary file not found: {DICT_JSONL}", file=sys.stderr)
+    if not dict_path.exists():
+        print(f"ERROR: Dictionary not found: {dict_path}", file=sys.stderr)
         return {}
 
     index: dict[str, list[dict]] = {}
-    line_count = 0
-    error_count = 0
+    entry_count = 0
 
-    with open(DICT_JSONL, encoding="utf-8") as f:
-        for line_num, line in enumerate(f, start=1):
+    with open(dict_path, encoding="utf-8") as f:
+        for line in f:
             line = line.strip()
             if not line:
                 continue
             try:
                 entry = json.loads(line)
-            except json.JSONDecodeError as exc:
-                print(
-                    f"  [load_dictionary] Malformed JSON at line {line_num}: {exc}",
-                    file=sys.stderr,
-                )
-                error_count += 1
+            except json.JSONDecodeError:
                 continue
 
-            word = entry.get("word", "")
-            if not word:
-                continue
-
+            word = entry.get("word", "").lower()
             pos = entry.get("pos", "")
-            glosses: list[str] = []
-            for sense in entry.get("senses", []):
-                glosses.extend(sense.get("glosses", []))
+            glosses = [
+                g.strip()
+                for sense in entry.get("senses", [])
+                for g in sense.get("glosses", [])
+                if g.strip()
+            ]
 
-            key = word.lower()
-            if key not in index:
-                index[key] = []
-            index[key].append({"pos": pos, "glosses": glosses})
-            line_count += 1
+            if word and glosses:
+                if word not in index:
+                    index[word] = []
+                index[word].append({"pos": pos, "glosses": glosses})
+                entry_count += 1
 
-    print(f"Loaded {line_count} dictionary entries ({error_count} malformed lines skipped).")
+    print(f"Loaded {entry_count} entries from {dict_path.name}.")
     return index
 
 
-def lookup_translation(word: str, pos: str, dict_index: dict) -> Optional[str]:
+def _clean_gloss(gloss: str) -> str:
+    """Extract the primary Vietnamese term from a gloss string."""
+    g = gloss.rstrip(".")
+    g = _GLOSS_PAREN_RE.sub("", g).strip()
+    first = re.split(r"[,;]", g)[0].strip()
+    # Strip "word + word" suffixes (e.g. "nhìn + phó từ" → "nhìn")
+    first = re.sub(r"\s+\+.*$", "", first).strip()
+    # Strip trailing &) or & artifacts from dictionary encoding
+    first = re.sub(r"\s*&\s*\)*$", "", first).strip()
+    # Strip unbalanced closing paren
+    if first.endswith(")") and "(" not in first:
+        first = first.rstrip(")").strip()
+    return first.lower()
+
+
+def lookup_translation(word: str, pos: str, definition: str, en_index: dict) -> Optional[str]:
     """
-    Look up the Vietnamese translation for a word using the pre-built dictionary index.
+    Find the Vietnamese translation for an English word using POS context.
 
-    Strategy (D-08, D-09):
-      1. Hardcode: 'single' → 'đơn lẻ' (D-02)
-      2. Filter dictionary entries by matching pos. If none match, use all entries.
-      3. Pick the first gloss that contains no parenthetical ('(' character).
-         If all glosses contain '(', use the first gloss of the first candidate.
-      4. Clean: take text before first ';', strip trailing '.'/','', strip whitespace.
-
-    Returns the cleaned gloss string, or None if word not found in dictionary.
+    Strategy:
+      1. Check hardcoded overrides (slang collisions, wrong-sense homophones).
+      2. Look up the word in the TiếngAnh→Vietnamese index.
+      3. Pick the entry whose POS best matches the target POS.
+      4. Return the first clean gloss from that entry.
     """
-    # D-02: hardcode missing word
-    if word.lower() == "single":
-        return "đơn lẻ"
+    _HARDCODED: dict[str, str] = {
+        # missing from index / too obscure
+        "single": "đơn lẻ",
+        "neighbor": "hàng xóm",
+        "description": "mô tả",
+        "lone": "cô đơn",
+        "amaze": "kinh ngạc",
+        "critic": "nhà phê bình",
+        "populate": "cư trú",
+        "driveway": "đường vào nhà",
+        # slang / internet-term collisions
+        "support": "ủng hộ",
+        "deliver": "giao hàng",
+        "share": "chia sẻ",
+        # wrong-sense homophones
+        "survive": "sống sót",
+        "meat": "thịt",
+        "steal": "ăn cắp",
+        "smell": "ngửi",
+        "escape": "thoát",
+        "fail": "thất bại",
+        "gain": "đạt được",
+        "spend": "chi tiêu",
+        "rush": "vội vàng",
+        "step": "bước",
+        "shoot": "bắn",
+        "beat": "đánh bại",
+        # wrong POS / archaic first sense
+        "hide": "ẩn",              # lột da = to skin/flay
+        "nervous": "lo lắng",      # thần kinh = nerve (anatomy)
+        "challenge": "thách thức", # tiếng hô "đứng lại" = sentry's cry
+        "chart": "biểu đồ",        # bản đồ đi biển = nautical chart
+        "pet": "thú cưng",         # cơn giận = fit of anger
+        "upset": "khó chịu",       # làm đổ = to overturn
+        "issue": "vấn đề",         # sự phát ra = emission
+        "grade": "điểm",           # grát = phonetic loan
+        "relax": "thư giãn",       # nới lỏng = to loosen
+        "community": "cộng đồng",  # dân = people (too vague)
+        "meal": "bữa ăn",          # bột xay chưa mịn = ground meal
+        "coach": "huấn luyện viên", # xe ngựa = stagecoach
+        "consume": "tiêu thụ",     # thiêu = to cremate
+        "excite": "làm phấn khích", # kích thích &) = artifact
+        "extreme": "cực đoan",     # ở tít đằng đầu = vague/wrong
+        "realize": "nhận ra",      # thực hiện = to implement
+        "pound": "nện",            # kiểm tra trọng lượng... = wrong sense
+        "level": "mức độ",         # ống bọt nước = spirit level
+        "solution": "giải pháp",   # sự hoà tan = chemical dissolution
+        "product": "sản phẩm",     # sản vật = yield/produce of nature
+        "staff": "nhân viên",      # gậy = walking stick
+        "toward": "về phía",       # dễ bảo = tractable
+        "goal": "mục tiêu",        # khung thành = soccer goalpost
+        "regard": "coi như",       # nhìn + phó từ = artifact
+        "advance": "tiến lên",     # đưa lên = to raise/elevate
+        "behind": "phía sau",      # mông đít = buttocks
+        "member": "thành viên",    # chân = leg/foot
+        "mental": "tinh thần",     # cằm = chin (completely wrong)
+        "instrument": "nhạc cụ",   # dụng cụ &) = artifact; context is musical
+        "web": "mạng nhện",        # vi dệt = wrong
+        "period": "thời kỳ",       # kỷ = geological era
+        "tradition": "truyền thống", # sự truyền miệng = oral tradition only
+        "trash": "rác",            # bã = dregs/residue
+        "deal": "thỏa thuận",      # gỗ tùng = pine plank (archaic)
+        "desert": "sa mạc",        # công lao = merit/deserts
+        "barely": "hầu như không", # công khai = publicly
+        "garbage": "rác",          # lòng = intestines
+        "list": "danh sách",       # trạng thái nghiêng = ship's list
+        "stage": "sân khấu",       # bệ = pedestal
+        "center": "trung tâm",     # centre = English word
+        "image": "hình ảnh",       # vẽ hình = to draw a picture
+        "focus": "tập trung",      # làm tụ vào = optics focus
+        "identify": "xác định",    # đồng nhất hoá = to identify with
+        "release": "thả ra",       # làm nhẹ = to relieve/ease
+        "whole": "toàn bộ",        # bình an vô sự = safe and sound
+        # wrong gloss selected (archaic/rare/wrong sense)
+        "lot": "rất nhiều",        # thăm = lottery draw (wrong)
+        "concern": "lo lắng",      # sự liên quan đến = to be related to (wrong)
+        "positive": "tích cực",    # xác thực = authentic/verified (wrong)
+        "familiar": "quen thuộc",  # thuộc gia đình = of the family (wrong)
+        "prepare": "chuẩn bị",     # sửa soạn sắm sửa = verbose/archaic
+        "exam": "bài thi",         # của examination = definition, not translation
+        "mail": "thư",             # áo giáp = chain mail/armor (wrong)
+        "store": "cửa hàng",       # sự có nhiều = abundance (wrong)
+        "excellent": "xuất sắc",   # hơn hẳn = superior/much better (wrong)
+        "hurry": "vội vàng",       # thúc giục = to urge/push (wrong)
+        "charge": "khoản phí",     # vật mang = carrier (wrong)
+        "perform": "biểu diễn",    # làm = to do (too vague)
+        "medicine": "thuốc",       # y học = medical science (wrong sense)
+        "produce": "sản xuất",     # trình ra = to present/show (wrong)
+        "scan": "quét",            # poetry scanning sense (wrong)
+        # remaining original entries
+        "physical": "thể chất",
+        "society": "xã hội",
+        "social": "xã hội",
+        "importance": "tầm quan trọng",
+        "laboratory": "phòng thí nghiệm",
+        "nurse": "y tá",
+        "journey": "hành trình",
+        "breakfast": "bữa sáng",
+        "grass": "cỏ",
+        "blood": "máu",
+        "bone": "xương",
+        "alive": "còn sống",
+        "attention": "sự chú ý",
+        "chance": "cơ hội",
+        "term": "thuật ngữ",
+        "cell": "tế bào",
+        "among": "trong số",
+        "terrible": "kinh khủng",
+        "correct": "đúng",
+        "proper": "đúng đắn",
+        "primary": "chính",
+        "visible": "có thể thấy",
+        "above": "phía trên",
+    }
+    if word.lower() in _HARDCODED:
+        return _HARDCODED[word.lower()]
 
-    candidates = dict_index.get(word.lower(), [])
-    if not candidates:
+    entries = en_index.get(word.lower(), [])
+    if not entries:
         return None
 
-    # Filter by pos match; fall back to all entries if no pos match
-    pos_matched = [c for c in candidates if c["pos"] == pos]
-    pool = pos_matched if pos_matched else candidates
+    def pos_score(entry: dict) -> int:
+        ep = entry["pos"].lower()
+        if ep == pos:
+            return 2
+        if ep in ("verb", "noun", "adj", "adv"):
+            return 1
+        return 0
 
-    # Select best gloss: prefer one without parenthetical qualifier
-    selected_gloss: Optional[str] = None
-    for entry in pool:
-        for gloss in entry["glosses"]:
-            if "(" not in gloss:
-                selected_gloss = gloss
-                break
-        if selected_gloss is not None:
-            break
+    best = max(entries, key=pos_score)
 
-    # Fallback: use first gloss of first candidate
-    if selected_gloss is None:
-        for entry in pool:
-            if entry["glosses"]:
-                selected_gloss = entry["glosses"][0]
-                break
+    for gloss in best["glosses"]:
+        cleaned = _clean_gloss(gloss)
+        if len(cleaned) >= 2:
+            return cleaned
 
-    if selected_gloss is None:
-        return None
-
-    # Clean: take before first ';', strip trailing '.' and ',', strip whitespace — D-09
-    cleaned = selected_gloss.split(";")[0]
-    cleaned = cleaned.rstrip(".,").strip()
-    return cleaned if cleaned else None
+    return None
 
 
 # ---------------------------------------------------------------------------
@@ -471,9 +577,9 @@ def main() -> None:
     else:
         print(f"\nTranslation pass: {already_translated} already translated, {needs_translation} to translate.")
 
-        # Load dictionary once (D-01, D-03)
-        dict_index = load_dictionary()
-        if not dict_index:
+        # Build direct index from English→Vietnamese dictionary once
+        en_index = build_en_vn_index(EN_DICT_JSONL)
+        if not en_index:
             print("ERROR: Dictionary could not be loaded.", file=sys.stderr)
             sys.exit(1)
 
@@ -484,8 +590,9 @@ def main() -> None:
 
             word = entry["word"]
             pos = entry.get("pos", "noun")
+            definition = entry.get("definition", "")
 
-            result = lookup_translation(word, pos, dict_index)
+            result = lookup_translation(word, pos, definition, en_index)
             if result is not None:
                 entry["translation"] = result
                 save_words(all_entries)
