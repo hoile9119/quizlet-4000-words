@@ -51,6 +51,10 @@ SET_NAME = "4000 Essential English Words — Book 1"
 QUIZLET_HOME = "https://quizlet.com/latest"
 QUIZLET_LOGIN_URL = "https://quizlet.com/login"
 
+# Real Edge profile — bypass bot detection by using a genuine browser fingerprint.
+# Edge must be fully closed before running this script.
+EDGE_PROFILE_DIR = Path.home() / "Library" / "Application Support" / "Microsoft Edge" / "Default"
+
 # ---------------------------------------------------------------------------
 # Credentials loading — QUIZ-01, T-03-01 mitigation
 # ---------------------------------------------------------------------------
@@ -174,54 +178,53 @@ def login(page, email: str, password: str) -> None:
 # Session persistence — QUIZ-04, D-10, T-03-02 / T-03-03 mitigation
 # ---------------------------------------------------------------------------
 
-def load_or_create_session(browser, email: str, password: str):
+def load_or_create_session(pw, email: str, password: str):
     """
-    Return an authenticated (context, page) pair.
+    Launch Edge with the user's real profile and return an authenticated (context, page).
 
-    If SESSION_FILE exists:
-      - Create a context with the stored storage state.
-      - Navigate to QUIZLET_HOME and check page.url.
-      - If not redirected to /login → session valid, return early (login skipped).
-      - If redirected to /login → session expired; close context, fall through to
-        fresh login (Pitfall 1 in RESEARCH.md, T-03-03 mitigation).
+    Uses launch_persistent_context so Quizlet sees a genuine browser fingerprint
+    (real cookies, extensions, Canvas/WebGL signatures) — bypasses bot detection
+    that blocks plain Playwright launches.
 
-    On fresh login:
-      - Create a new context with the scraper.py user-agent string.
-      - Call login(page, email, password).
-      - Persist storage state via context.storage_state(path=SESSION_FILE,
-        indexed_db=True) — indexed_db=True captures all Quizlet auth tokens
-        including any stored in IndexedDB (RESEARCH.md Open Question 3, A7).
-      - Return (context, page).
+    If the profile already has a valid Quizlet session, login is skipped entirely.
+    Otherwise, login() is called and the session is persisted automatically in the
+    Edge profile directory (no separate quizlet_session.json needed).
+
+    IMPORTANT: Microsoft Edge must be fully closed before running this script.
     """
-    if SESSION_FILE.exists():
-        context = browser.new_context(storage_state=str(SESSION_FILE))
-        page = context.new_page()
-        try:
-            page.goto(QUIZLET_HOME, wait_until="domcontentloaded", timeout=30_000)
-        except Exception as exc:
-            print(f"  [load_or_create_session] Navigation error: {exc}", file=sys.stderr)
-            context.close()
-        else:
-            if "/login" not in page.url:
-                print("Session loaded from file — login skipped.")
-                return context, page
-            print("Session expired — re-authenticating.")
-            context.close()
-
-    # Fresh login path
-    context = browser.new_context(
-        user_agent=(
-            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
-            "AppleWebKit/537.36 (KHTML, like Gecko) "
-            "Chrome/120.0.0.0 Safari/537.36"
+    headed = os.environ.get("HEADED", "0") == "1"
+    if not EDGE_PROFILE_DIR.exists():
+        print(
+            f"ERROR: Edge profile not found at {EDGE_PROFILE_DIR}\n"
+            "  Open Edge at least once to create a profile, or update EDGE_PROFILE_DIR.",
+            file=sys.stderr,
         )
-    )
-    page = context.new_page()
-    login(page, email, password)
+        sys.exit(1)
 
-    # Save storage state — indexed_db=True for full auth token capture (A7)
-    context.storage_state(path=str(SESSION_FILE), indexed_db=True)
-    print(f"Session saved to {SESSION_FILE}")
+    context = pw.chromium.launch_persistent_context(
+        str(EDGE_PROFILE_DIR),
+        channel="msedge",
+        headless=not headed,
+        slow_mo=80,  # human-like pacing between actions
+    )
+    page = context.pages[0] if context.pages else context.new_page()
+
+    # Check whether the profile already has an active Quizlet session.
+    try:
+        page.goto(QUIZLET_HOME, wait_until="domcontentloaded", timeout=30_000)
+    except Exception as exc:
+        print(f"  [load_or_create_session] Navigation error: {exc}", file=sys.stderr)
+
+    polite_delay()
+
+    if "/login" not in page.url:
+        print("Session active — already logged into Quizlet (login skipped).")
+        return context, page
+
+    print("Not logged in — running login automation...")
+    login(page, email, password)
+    # Session is persisted automatically in the Edge profile; no separate file needed.
+    print(f"Session saved in Edge profile: {EDGE_PROFILE_DIR.name}")
     return context, page
 
 
@@ -243,16 +246,13 @@ def main() -> None:
         print(f"WARNING: {WORDS_JSON} is empty or missing — image upload pass will have nothing to do.")
 
     with sync_playwright() as pw:
-        browser = pw.chromium.launch(channel="msedge", headless=not headed)
-
-        context, page = load_or_create_session(browser, QUIZLET_EMAIL, QUIZLET_PASSWORD)
+        context, page = load_or_create_session(pw, QUIZLET_EMAIL, QUIZLET_PASSWORD)
 
         # Plan 03-01 scope ends here — session is authenticated and ready.
         # Plans 03-02 (set creation + import) and 03-03 (image upload) build on this.
         print("Authenticated — session ready.")
 
         context.close()
-        browser.close()
 
 
 if __name__ == "__main__":
