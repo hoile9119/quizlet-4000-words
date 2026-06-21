@@ -60,24 +60,25 @@ Plans:
 
 ### Phase 3: Quizlet Uploader
 
-**Goal**: One Quizlet set named "4000 Essential English Words — Book 1" exists with all ~600 cards, each containing the English word, Vietnamese translation, and attached image
+**Goal**: One Quizlet set named "4000 Essential English Words — Book 1" exists with all ~600 cards, each containing the English word and Vietnamese translation
 **Mode:** mvp
 **Depends on**: Phase 2
-**Requirements**: QUIZ-01, QUIZ-02, QUIZ-03, QUIZ-04, QUIZ-05
+**Requirements**: QUIZ-01, QUIZ-02, QUIZ-03, QUIZ-04
 **Success Criteria** (what must be TRUE):
 
   1. The uploader logs into Quizlet using credentials from `.env` and creates a set named "4000 Essential English Words — Book 1"
-  2. Each card in the set has: English word as term, Vietnamese translation as definition, and the downloaded image attached
-  3. `data/quizlet_session.json` is written after first login — a second run skips the login step entirely
-  4. A failed upload run resumes from the last successful card without duplicating already-uploaded cards
+  2. Each card in the set has: English word as term, Vietnamese translation as definition
+  3. Re-running detects the existing set and skips re-import (no duplicate sets)
 
-**Plans:** 3 plans
+**Note**: Image upload (QUIZ-05) removed from scope — Quizlet bot detection blocks file chooser automation.
+
+**Plans:** 3 plans (03-03 skipped)
 **UI hint**: yes
 Plans:
 
 - [ ] 03-01-PLAN.md — Login + session persistence (python-dotenv, .gitignore session file, Playwright login, storage_state save/load)
 - [ ] 03-02-PLAN.md — Set creation: existing-set detection + bulk import-from-text of all 600 word→translation cards
-- [ ] 03-03-PLAN.md — Per-card image upload via file chooser, uploaded_image resume tracking, full end-to-end pipeline
+- [~] 03-03-PLAN.md — SKIPPED: per-card image upload removed (bot detection blocks file chooser)
 
 ### Phase 4: CLI Wiring
 
