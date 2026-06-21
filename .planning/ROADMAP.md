@@ -71,8 +71,13 @@ Plans:
   3. `data/quizlet_session.json` is written after first login — a second run skips the login step entirely
   4. A failed upload run resumes from the last successful card without duplicating already-uploaded cards
 
-**Plans**: TBD
+**Plans:** 3 plans
 **UI hint**: yes
+Plans:
+
+- [ ] 03-01-PLAN.md — Login + session persistence (python-dotenv, .gitignore session file, Playwright login, storage_state save/load)
+- [ ] 03-02-PLAN.md — Set creation: existing-set detection + bulk import-from-text of all 600 word→translation cards
+- [ ] 03-03-PLAN.md — Per-card image upload via file chooser, uploaded_image resume tracking, full end-to-end pipeline
 
 ### Phase 4: CLI Wiring
 
@@ -97,5 +102,5 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 |-------|----------------|--------|-----------|
 | 1. Scraper | 2/2 | Complete    | 2026-06-21 |
 | 2. Translator | 1/1 | Complete    | 2026-06-21 |
-| 3. Quizlet Uploader | 0/TBD | Not started | - |
+| 3. Quizlet Uploader | 0/3 | Not started | - |
 | 4. CLI Wiring | 0/TBD | Not started | - |
