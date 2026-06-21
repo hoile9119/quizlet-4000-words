@@ -507,22 +507,25 @@ def build_import_text(entries: list[dict]) -> str:
 
 ---
 
-## Open Questions
+## Open Questions (RESOLVED)
 
 1. **What are the exact Quizlet UI selectors for the import flow and image upload trigger?**
    - What we know: Quizlet is a React SPA; selectors change with deployments; `aria-label` and `data-testid` attributes are more stable than CSS classes
    - What's unclear: Current selector values (cannot be scraped without Quizlet auth)
    - Recommendation: Executor runs with `HEADED=1` and uses `page.pause()` + DevTools to discover real selectors before writing final code. Document selectors as constants at the top of `uploader.py`.
+   - **RESOLVED:** Delegated to executor as Claude's Discretion (CONTEXT.md). Executor discovers live selectors with `HEADED=1` + DevTools before writing final code. Selector constants documented at top of `uploader.py`.
 
 2. **Does Quizlet's card editor require navigating to each card individually, or can image upload be triggered from a bulk editor view?**
    - What we know: D-04 specifies "iterates through the set editor card by card"
    - What's unclear: Whether there is a list view in the editor that exposes all image fields at once, or whether the executor must click through each card
    - Recommendation: Executor checks the set editor UI during development. Prefer the most efficient stable approach.
+   - **RESOLVED:** Plan 03-03 uses per-card iteration (D-04); executor may optimize to bulk view if discovered live. Either approach satisfies D-04 and QUIZ-03.
 
 3. **Does `indexed_db=True` improve session persistence reliability for Quizlet?**
    - What we know: Quizlet is a modern SPA; modern SPAs sometimes use IndexedDB for auth tokens; `indexed_db=True` was added in Playwright 1.51 (project uses 1.60.0)
    - What's unclear: Whether Quizlet specifically uses IndexedDB or relies solely on cookies/localStorage
    - Recommendation: Use `indexed_db=True` by default — it is strictly more thorough and backward-compatible.
+   - **RESOLVED:** Plan 03-01 uses `indexed_db=True` by default in `storage_state()` calls (A7 assumption handled proactively).
 
 ---
 
