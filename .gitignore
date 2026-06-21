@@ -1,5 +1,6 @@
 data/images/
 data/words.json
+data/quizlet_session.json
 __pycache__/
 .venv/
 *.pyc
