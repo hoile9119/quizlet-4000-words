@@ -13,7 +13,7 @@ A four-phase sequential pipeline: scrape all 600 words and images from essential
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: Scraper** - Discover all 30 units, extract words and images, write data/words.json checkpoint
+- [x] **Phase 1: Scraper** - Discover all 30 units, extract words and images, write data/words.json checkpoint (completed 2026-06-21)
 - [ ] **Phase 2: Translator** - Batch translate to Vietnamese with backoff, export CSV backup
 - [ ] **Phase 3: Quizlet Uploader** - Playwright login + session persistence, create set, upload all cards with images
 - [ ] **Phase 4: CLI Wiring** - main.py with --stage flag, end-to-end single command
@@ -34,11 +34,11 @@ Decimal phases appear between their surrounding integers in numeric order.
   4. The scraper discovers all 30 unit URLs from the index page — no hardcoded unit slugs exist in the code
   5. No more than 2 seconds elapse between consecutive page loads and image downloads
 
-**Plans:** 1/2 plans executed
+**Plans:** 2/2 plans complete
 Plans:
 
 - [x] 01-01-PLAN.md — Walking skeleton: scaffold + recon.py selector diagnostic + first-unit end-to-end scrape (discover index, words+images, words.json)
-- [ ] 01-02-PLAN.md — Scale to all 30 units: per-word resume, 1–2s polite delays, skip-and-log failure handling with end-of-run summary
+- [x] 01-02-PLAN.md — Scale to all 30 units: per-word resume, 1–2s polite delays, skip-and-log failure handling with end-of-run summary
 
 ### Phase 2: Translator
 
@@ -92,7 +92,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Scraper | 1/2 | In Progress|  |
+| 1. Scraper | 2/2 | Complete   | 2026-06-21 |
 | 2. Translator | 0/TBD | Not started | - |
 | 3. Quizlet Uploader | 0/TBD | Not started | - |
 | 4. CLI Wiring | 0/TBD | Not started | - |

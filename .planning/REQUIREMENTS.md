@@ -11,7 +11,7 @@
 - [x] **SCRP-02**: Tool extracts English word text and image URL for every vocabulary item in each unit
 - [x] **SCRP-03**: Tool downloads each word's image to a local `data/images/` directory
 - [x] **SCRP-04**: All scraped words are written to `data/words.json` incrementally so partial runs can resume without re-scraping
-- [ ] **SCRP-05**: Tool uses 1–2s polite delays between page loads and image downloads
+- [x] **SCRP-05**: Tool uses 1–2s polite delays between page loads and image downloads
 
 ### Translation
 
@@ -69,7 +69,7 @@
 | SCRP-02 | Phase 1 | Complete |
 | SCRP-03 | Phase 1 | Complete |
 | SCRP-04 | Phase 1 | Complete |
-| SCRP-05 | Phase 1 | Pending |
+| SCRP-05 | Phase 1 | Complete |
 | TRAN-01 | Phase 2 | Pending |
 | TRAN-02 | Phase 2 | Pending |
 | TRAN-03 | Phase 2 | Pending |
