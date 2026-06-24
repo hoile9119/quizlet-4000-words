@@ -1,27 +1,30 @@
 """
 recon.py — Re-runnable Playwright DOM diagnostic for essentialenglish.review.
 
-Navigates to the Book 1 index and the first discovered unit page, then prints
-labeled selector candidates with sample values.  Writes NO files.
+Navigates to a book's index and its first discovered unit page, then prints
+labeled selector candidates with sample values. Writes NO files. Use it to
+confirm or repair the selectors scraper.py relies on after a site change.
 
-Confirmed selectors (discovered during initial recon):
+Confirmed selectors:
   - Index unit links:  a[href*='unit']
   - Unit title:        page.title() or h3
   - Word list:         .wordlist
-  - Individual words:  .en-word  (first text node = word, <span class='en-pron'> = phonetic)
-  - Images:            .wordlist-image img  (one per word, parallel to .en-word list)
+  - Individual words:  .en-word   (first text node = word, .en-pron = phonetic+POS)
+  - Definition:        .en-desc
+  - Images:            .wordlist-image img   (one per word, parallel to .en-word)
 
 Usage:
-    python recon.py          # headless (default)
-    HEADED=1 python recon.py # show browser window
+    python recon.py                 # book 1, headless
+    python recon.py --book 2        # book 2
+    python recon.py --book 1 --headed
+    HEADED=1 python recon.py        # env var also enables headed mode
 """
 
+import argparse
 import os
 from typing import Optional
-from playwright.sync_api import sync_playwright
 
-INDEX_URL = "https://www.essentialenglish.review/apps/4000-essential-english-words-1/"
-SITE_ROOT = "https://www.essentialenglish.review"
+from common import browser_page, index_url, resolve_url
 
 # Maximum characters printed per element sample
 SAMPLE_LEN = 300
@@ -34,37 +37,24 @@ def truncate(text: str, max_len: int = SAMPLE_LEN) -> str:
     return text
 
 
-def resolve_url(href: str) -> str:
-    """Resolve a relative or absolute href to a full URL."""
-    if href.startswith("http"):
-        return href
-    if href.startswith("/"):
-        return SITE_ROOT + href
-    return INDEX_URL.rstrip("/") + "/" + href.lstrip("/")
-
-
-def probe_index(page) -> Optional[str]:
+def probe_index(page, base_url: str) -> Optional[str]:
     """
     Load the index page and print selector candidates for unit links.
     Returns the href of the first unit found, or None.
     """
-    print(f"\n--- Index page: {INDEX_URL} ---")
+    print(f"\n--- Index page: {base_url} ---")
     try:
-        page.goto(INDEX_URL, wait_until="networkidle", timeout=30_000)
+        page.goto(base_url, wait_until="networkidle", timeout=30_000)
     except Exception as exc:
         print(f"  ERROR loading index: {exc}")
         return None
 
-    # Primary confirmed selector
     primary_sel = "a[href*='unit']"
     first_unit_href = None
 
     try:
         elements = page.query_selector_all(primary_sel)
-        unit_links = [
-            el for el in elements
-            if el.get_attribute("href")
-        ]
+        unit_links = [el for el in elements if el.get_attribute("href")]
         if unit_links:
             print(f"\n  [Index unit links — selector: '{primary_sel}'] ({len(unit_links)} found)")
             for link in unit_links[:3]:
@@ -79,7 +69,6 @@ def probe_index(page) -> Optional[str]:
         print(f"\n  SELECTOR NOT FOUND: index unit links (error: {exc})")
 
     if first_unit_href is None:
-        # Fallback diagnostic: dump all <a> hrefs
         print("\n  Fallback — all <a> hrefs for diagnosis:")
         try:
             all_links = page.query_selector_all("a")
@@ -102,7 +91,7 @@ def probe_unit(page, unit_url: str) -> None:
         print(f"  ERROR loading unit page: {exc}")
         return
 
-    # --- Unit title (page.title() is most reliable; h3 contains story title) ---
+    # --- Unit title ---
     try:
         page_title = page.title()
         if page_title:
@@ -123,7 +112,7 @@ def probe_unit(page, unit_url: str) -> None:
         wl = page.query_selector(".wordlist")
         if wl:
             wl_text = truncate(page.inner_text(".wordlist"), 150)
-            print(f"\n  [Word list container — selector: '.wordlist'] present")
+            print("\n  [Word list container — selector: '.wordlist'] present")
             print(f"  Text sample: {wl_text!r}")
         else:
             print("\n  SELECTOR NOT FOUND: Word list container ('.wordlist' not found)")
@@ -135,7 +124,6 @@ def probe_unit(page, unit_url: str) -> None:
         en_words = page.query_selector_all(".en-word")
         if en_words:
             print(f"\n  [Individual word text — selector: '.en-word'] ({len(en_words)} elements)")
-            # Extract just the word text (first text node, before phonetic span)
             word_texts = page.evaluate("""() => {
                 const els = document.querySelectorAll('.en-word');
                 return Array.from(els).slice(0, 5).map(el => {
@@ -152,6 +140,30 @@ def probe_unit(page, unit_url: str) -> None:
     except Exception as exc:
         print(f"\n  SELECTOR NOT FOUND: Individual word text (error: {exc})")
 
+    # --- Pronunciation / POS ---
+    try:
+        prons = page.query_selector_all(".en-pron")
+        if prons:
+            print(f"\n  [Pronunciation/POS — selector: '.en-pron'] ({len(prons)} found)")
+            for p in prons[:5]:
+                print(f"    pron={truncate(p.inner_text(), 60)!r}")
+        else:
+            print("\n  SELECTOR NOT FOUND: Pronunciation/POS ('.en-pron' returned 0 results)")
+    except Exception as exc:
+        print(f"\n  SELECTOR NOT FOUND: Pronunciation/POS (error: {exc})")
+
+    # --- Definition ---
+    try:
+        descs = page.query_selector_all(".en-desc")
+        if descs:
+            print(f"\n  [Definition — selector: '.en-desc'] ({len(descs)} found)")
+            for d in descs[:3]:
+                print(f"    def={truncate(d.inner_text(), 80)!r}")
+        else:
+            print("\n  SELECTOR NOT FOUND: Definition ('.en-desc' returned 0 results)")
+    except Exception as exc:
+        print(f"\n  SELECTOR NOT FOUND: Definition (error: {exc})")
+
     # --- Image elements ---
     try:
         imgs = page.query_selector_all(".wordlist-image img")
@@ -166,42 +178,41 @@ def probe_unit(page, unit_url: str) -> None:
     except Exception as exc:
         print(f"\n  SELECTOR NOT FOUND: Image element (error: {exc})")
 
-    # --- Correlation check: word count == image count ---
+    # --- Correlation check: all four element sets should be 1:1 ---
     try:
-        en_word_count = len(page.query_selector_all(".en-word"))
-        img_count = len(page.query_selector_all(".wordlist-image img"))
-        match = "OK" if en_word_count == img_count else "MISMATCH"
-        print(f"\n  [Word/image count correlation] .en-word={en_word_count}  .wordlist-image img={img_count}  [{match}]")
+        c = {
+            ".en-word": len(page.query_selector_all(".en-word")),
+            ".wordlist-image img": len(page.query_selector_all(".wordlist-image img")),
+            ".en-pron": len(page.query_selector_all(".en-pron")),
+            ".en-desc": len(page.query_selector_all(".en-desc")),
+        }
+        match = "OK" if len(set(c.values())) == 1 else "MISMATCH"
+        print(f"\n  [Element count correlation] {c}  [{match}]")
     except Exception as exc:
-        print(f"\n  Could not check word/image count: {exc}")
+        print(f"\n  Could not check element counts: {exc}")
+
+
+def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="DOM diagnostic for a '4000 Essential English Words' book.")
+    parser.add_argument("--book", type=int, default=1, help="Book number to probe (default: 1)")
+    parser.add_argument("--headed", action="store_true", help="Show the browser window")
+    return parser.parse_args(argv)
 
 
 def main() -> None:
-    headed = os.environ.get("HEADED", "0") == "1"
-    print(f"recon.py starting (headless={not headed})")
-    print(f"Target: {INDEX_URL}")
+    args = parse_args()
+    headed = args.headed or os.environ.get("HEADED", "0") == "1"
+    base_url = index_url(args.book)
+    print(f"recon.py starting — book {args.book} (headless={not headed})")
+    print(f"Target: {base_url}")
 
-    with sync_playwright() as pw:
-        browser = pw.chromium.launch(headless=not headed)
-        context = browser.new_context(
-            user_agent=(
-                "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
-                "AppleWebKit/537.36 (KHTML, like Gecko) "
-                "Chrome/120.0.0.0 Safari/537.36"
-            )
-        )
-        page = context.new_page()
-
-        first_unit_href = probe_index(page)
-
+    with browser_page(headed) as page:
+        first_unit_href = probe_index(page, base_url)
         if first_unit_href:
-            unit_url = resolve_url(first_unit_href)
-            probe_unit(page, unit_url)
+            probe_unit(page, resolve_url(first_unit_href, base_url))
         else:
             print("\nCould not discover first unit URL — skipping unit probe.")
             print("SELECTOR NOT FOUND: index unit links (no unit href discovered)")
-
-        browser.close()
 
     print("\nrecon.py complete — no files written.")
 

@@ -1,0 +1,4 @@
+[tool.pytest.ini_options]
+# Run tests from the repo root so `import common` resolves without installation.
+pythonpath = ["."]
+testpaths = ["tests"]
