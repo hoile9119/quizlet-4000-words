@@ -1,9 +1,5 @@
 data/images/
 data/words.json
-data/quizlet_session.json
-# Large offline dictionary dumps (~122 MB and ~77 MB) — download manually, see README
-data/kaikki.org-dictionary-TiếngAnh.jsonl
-data/kaikki.org-dictionary-Vietnamese.jsonl
 __pycache__/
 .venv/
 *.pyc

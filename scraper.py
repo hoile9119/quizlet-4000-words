@@ -1,16 +1,23 @@
 """
-scraper.py — Quizlet 4000 Essential English Words Builder: Phase 1 scraper.
+scraper.py — Quizlet 4000 Essential English Words Builder: scraper.
 
-Dynamically discovers all Book 1 unit URLs from the index page, scrapes
-English words and image URLs, downloads images to data/images/, and writes
-per-word entries to data/words.json.
+Dynamically discovers all Book 1 unit URLs from the index page and, in a single
+pass per unit, scrapes each word's text, image, part-of-speech, and English
+definition. Images are downloaded to data/images/, per-word entries are written
+to data/words.json, and the run finishes by exporting data/words.csv.
+
+Translation is intentionally NOT performed here — the CSV ships with an empty
+`translation` column (existing translations are preserved) for an external tool
+to fill in afterwards.
 
 Features:
+  - Single page visit per unit extracts word + image + pos + definition together
   - Full 30-unit loop with per-word resume (load existing words.json on startup,
     skip already-scraped words without new network requests)
   - 1–2s polite delay between consecutive page loads and image downloads
   - Skip-and-log failure handling: one bad page/image never aborts the whole run
   - End-of-run console summary listing every failed word with unit + reason
+  - CSV export preserves any existing translation column (merge by word)
 
 Usage:
     python scraper.py          # headless (default), scrapes all 30 units
@@ -18,10 +25,13 @@ Usage:
 
 Selectors (confirmed via recon.py):
     Index unit links:  a[href*='unit']
-    Word text:         .en-word  (first text node = word)
+    Word text:         .en-word   (first text node = word)
+    Pronunciation/POS: .en-pron   ("[phonetic] POS." — POS extracted via regex)
+    Definition:        .en-desc   (English definition)
     Image src:         .wordlist-image img
 """
 
+import csv
 import json
 import os
 import random
@@ -40,6 +50,19 @@ SITE_ROOT = "https://www.essentialenglish.review"
 DATA_DIR = Path("data")
 IMAGES_DIR = DATA_DIR / "images"
 WORDS_JSON = DATA_DIR / "words.json"
+WORDS_CSV = DATA_DIR / "words.csv"
+
+# Part-of-speech abbreviation mapping (site → normalized pos field)
+POS_MAP: dict[str, str] = {
+    "v": "verb",
+    "n": "noun",
+    "adj": "adj",
+    "adv": "adv",
+}
+
+# Extract the POS abbreviation from .en-pron text: "[phonetic] POS."
+# e.g. "[əˈfreid] adj." → pos_abbr = "adj"
+_PRON_POS_RE = re.compile(r"\]\s*(?P<pos_abbr>\w+)\.")
 
 
 # ---------------------------------------------------------------------------
@@ -90,7 +113,7 @@ def polite_delay() -> None:
 
 
 # ---------------------------------------------------------------------------
-# Core scraping functions (reusable by the full-loop extension)
+# Core scraping functions
 # ---------------------------------------------------------------------------
 
 def discover_unit_urls(page: Page) -> list[str]:
@@ -114,13 +137,29 @@ def discover_unit_urls(page: Page) -> list[str]:
     return urls
 
 
+def _parse_pos(pron_text: str, word: str) -> str:
+    """Extract the normalized POS from a .en-pron string, falling back to noun."""
+    m = _PRON_POS_RE.search(pron_text)
+    if not m:
+        print(
+            f"  [scrape_unit] No POS in pron text for word={word!r}: {pron_text!r}",
+            file=sys.stderr,
+        )
+        return "noun"  # fallback — D-05
+    pos_abbr = m.group("pos_abbr").strip()
+    return POS_MAP.get(pos_abbr, "noun")  # fallback to 'noun' for unknown POS
+
+
 def scrape_unit(page: Page, unit_url: str) -> list[dict]:
     """
-    Load a unit page and return per-vocabulary-item dicts: {word, image_url}.
+    Load a unit page and return per-vocabulary-item dicts:
+    {word, image_url, pos, definition}.
 
-    Uses confirmed selectors:
-      - .en-word        — word text (first text node, before phonetic span)
+    A single page visit reads four parallel DOM element sets:
+      - .en-word            — word text (first text node, before phonetic span)
       - .wordlist-image img — image src (1:1 parallel with .en-word)
+      - .en-pron            — "[phonetic] POS." (POS extracted via regex)
+      - .en-desc            — English definition
 
     Returns an empty list on failure.
     """
@@ -132,32 +171,46 @@ def scrape_unit(page: Page, unit_url: str) -> list[dict]:
         print(f"  [scrape_unit] Failed to load {unit_url}: {exc}", file=sys.stderr)
         return []
 
-    # Extract word texts — first text node only (strips phonetic span content)
-    word_texts: list[str] = page.evaluate("""() => {
-        const els = document.querySelectorAll('.en-word');
-        return Array.from(els).map(el => {
-            const textNodes = Array.from(el.childNodes).filter(n => n.nodeType === 3);
-            return textNodes.length > 0
+    # Read word text, image src, pronunciation, and definition in parallel.
+    # First text node of .en-word gives the bare word (strips phonetic span).
+    data = page.evaluate("""() => {
+        const words = document.querySelectorAll('.en-word');
+        const imgs  = document.querySelectorAll('.wordlist-image img');
+        const prons = document.querySelectorAll('.en-pron');
+        const descs = document.querySelectorAll('.en-desc');
+        const count = words.length;
+        const results = [];
+        for (let i = 0; i < count; i++) {
+            const textNodes = Array.from(words[i].childNodes).filter(n => n.nodeType === 3);
+            const wordText = textNodes.length > 0
                 ? textNodes[0].textContent.trim()
-                : el.textContent.split('[')[0].trim();
-        });
+                : words[i].textContent.split('[')[0].trim();
+            const img = imgs[i];
+            const src = img ? (img.getAttribute('src') || img.getAttribute('data-src') || '') : '';
+            results.push({
+                word: wordText,
+                image_src: src,
+                pron: prons[i] ? prons[i].innerText.trim() : '',
+                definition: descs[i] ? descs[i].innerText.trim() : '',
+            });
+        }
+        return results;
     }""")
 
-    # Extract image srcs — resolve relative paths to absolute URLs
-    img_elements = page.query_selector_all(".wordlist-image img")
-    image_srcs: list[str] = []
-    for img in img_elements:
-        src = img.get_attribute("src") or img.get_attribute("data-src") or ""
-        if src:
-            src = resolve_url(src)
-        image_srcs.append(src)
-
-    # Pair words with images — only include entries where both exist
     entries: list[dict] = []
-    for word, image_url in zip(word_texts, image_srcs):
-        word = word.strip()
+    for item in data:
+        word = (item.get("word") or "").strip()
+        image_src = item.get("image_src") or ""
+        image_url = resolve_url(image_src) if image_src else ""
+        # Only include entries where both word and image exist (parity with
+        # the original scraper behaviour).
         if word and image_url:
-            entries.append({"word": word, "image_url": image_url})
+            entries.append({
+                "word": word,
+                "image_url": image_url,
+                "pos": _parse_pos(item.get("pron") or "", word),
+                "definition": item.get("definition") or "",
+            })
 
     return entries
 
@@ -226,6 +279,61 @@ def load_existing_words() -> tuple[list[dict], set[str]]:
     except (json.JSONDecodeError, OSError) as exc:
         print(f"  [load_existing_words] Could not load {WORDS_JSON}: {exc} — starting fresh.", file=sys.stderr)
         return [], set()
+
+
+# ---------------------------------------------------------------------------
+# CSV export (no translation — left for an external tool)
+# ---------------------------------------------------------------------------
+
+def load_existing_translations() -> dict[str, str]:
+    """
+    Read any existing data/words.csv and return a {word: translation} map.
+
+    Lets export_csv preserve translations already produced by an external tool
+    so re-running the scraper never clobbers them. Returns {} when no CSV exists.
+    """
+    if not WORDS_CSV.exists():
+        return {}
+    out: dict[str, str] = {}
+    try:
+        with open(WORDS_CSV, newline="", encoding="utf-8") as f:
+            for row in csv.DictReader(f):
+                word = (row.get("word") or "").strip()
+                translation = (row.get("translation") or "").strip()
+                if word and translation:
+                    out[word] = translation
+    except OSError as exc:
+        print(f"  [load_existing_translations] Could not read {WORDS_CSV}: {exc}", file=sys.stderr)
+    return out
+
+
+def export_csv(entries: list[dict]) -> None:
+    """
+    Write data/words.csv with columns: word, translation, image_path, pos, definition.
+
+    The `translation` column is NOT populated here — it is reserved for an
+    external translation tool. Any translation already present in the existing
+    CSV is preserved (merged by word); otherwise the column is left empty.
+
+    csv.DictWriter handles all quoting automatically — no raw string interpolation
+    into CSV output (T-02-04 mitigation, OUTP-01).
+    """
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    existing = load_existing_translations()
+    fieldnames = ["word", "translation", "image_path", "pos", "definition"]
+    with open(WORDS_CSV, "w", encoding="utf-8", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=fieldnames, extrasaction="ignore")
+        writer.writeheader()
+        for entry in entries:
+            word = entry.get("word", "")
+            writer.writerow({
+                "word": word,
+                "translation": existing.get(word, ""),
+                "image_path": entry.get("image_path", ""),
+                "pos": entry.get("pos", ""),
+                "definition": entry.get("definition", ""),
+            })
+    print(f"Exported {len(entries)} rows to {WORDS_CSV}")
 
 
 # ---------------------------------------------------------------------------
@@ -323,6 +431,8 @@ def main() -> None:
                         "word": word,
                         "image_url": image_url,
                         "image_path": image_path,
+                        "pos": item.get("pos", "noun"),
+                        "definition": item.get("definition", ""),
                     })
                     scraped_keys.add(word)
                     added += 1
@@ -333,6 +443,9 @@ def main() -> None:
                 save_words(all_entries)
 
         browser.close()
+
+    # Export the final CSV for the external translation tool
+    export_csv(all_entries)
 
     # End-of-run failure summary (D-06)
     print("\n" + "=" * 60)
