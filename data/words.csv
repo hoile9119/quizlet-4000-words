@@ -1,601 +1,601 @@
 word,translation,image_path,pos,definition
-afraid,"Sợ, hãi, hoảng, hoảng sợ",data/images/afraid.png,adj,"When someone is afraid, they feel fear."
-agree,"Đồng ý, tán thành, bằng lòng, thoả thuận",data/images/agree.png,verb,To agree is to say “yes” or to think the same way.
-angry,"Giận, tức giận, cáu",data/images/angry.png,adj,"When someone is angry, they may want to speak loudly or fight."
-arrive,"Đến, tới nơi",data/images/arrive.png,verb,To arrive is to get to or reach some place.
-attack,"Sự tấn công, sự công kích",data/images/attack.png,verb,To attack is to try to fight or to hurt.
-bottom,Phần dưới cùng,data/images/bottom.png,noun,The bottom is the lowest part.
-clever,"Lanh lợi, thông minh, khôn khéo, khôn ngoan",data/images/clever.png,adj,"When someone is clever, they can solve a hard puzzle or problem."
-cruel,"Độc ác, dữ tợn, hung ác, ác nghiệt, tàn ác, tàn bạo, tàn nhẫn",data/images/cruel.png,adj,"When someone is cruel, they do bad things to hurt others."
-finally,"Cuối cùng, sau cùng",data/images/finally.png,adv,"If something happens finally, it happens after a longtime or at the end."
-hide,Da người,data/images/hide.png,verb,To hide is to try not to let others see you.
-hunt,Cuộc đi săn,data/images/hunt.png,verb,To hunt is to look for or search for an animal to kill.
-lot,"Thăm, việc rút thăm",data/images/lot.png,noun,"A lot means a large number or amount of people, animals, things, etc."
-middle,Giữa,data/images/middle.png,noun,The middle of something is the center or halfway point.
-moment,"Chốc, lúc, lát",data/images/moment.png,noun,A moment is a second or a very short time.
-pleased,Quá khứ và phân từ quá khứ của please,data/images/pleased.png,adj,"When someone is pleased, they are happy."
-promise,"Lời hứa, điều hứa, điều hẹn ước",data/images/promise.png,verb,To promise is to say you will do something for sure.
-reply,"Câu trả lời, lời đáp",data/images/reply.png,verb,To reply is to give an answer or say back to someone.
-safe,"Tủ sắt, két bạc",data/images/safe.png,adj,"When a person is safe, they are not in danger."
-trick,"Mưu mẹo, thủ đoạn đánh lừa",data/images/trick.png,noun,A trick is something you do to fool another person.
-well,"Điều tốt, điều hay, điều lành, điều thiện",data/images/well.png,adv,You use well to say that something was done in a good way.
-adventure,"Sự phiêu lưu, sự mạo hiểm",data/images/adventure.png,noun,An adventure is a fun or exciting thing that you do.
-approach,"Sự đến gần, sự lại gần",data/images/approach.png,verb,To approach something means to move close to it.
-carefully,"Cẩn thận, chu đáo",data/images/carefully.png,adv,"Carefully means with great attention, especially to detail or safety."
-chemical,Hoá học,data/images/chemical.png,noun,A chemical is something that scientists use in chemistry.
-create,"Tạo, tạo nên, tạo ra, tạo thành, sáng tạo",data/images/create.png,verb,To create means to make something new.
-evil,Bệnh tràng nhạc,data/images/evil.png,adj,"Evil describes something or someone bad or cruel, not good."
-experiment,Cuộc thí nghiệm,data/images/experiment.png,noun,An experiment is a test that you do to see what will happen.
-kill,Sự giết,data/images/kill.png,verb,To kill someone or something is to make them die.
-laboratory,Phòng thí nghiệm,data/images/laboratory.png,noun,A laboratory is a room where a scientist works.
-laugh,Tiếng cười,data/images/laugh.png,noun,Laugh is the sound made when someone is happy or a funny thing occurs.
-loud,"Nhiệt liệt, kịch liệt",data/images/loud.png,adj,"If a sound is loud, it is strong and very easy to hear."
-nervous,Thần kinh,data/images/nervous.png,adj,"When a person is nervous, they think something bad will happen."
-noise,Tiếng,data/images/noise.png,noun,A noise is an unpleasant sound.
-project,"Kế hoạch, đề án, dự án",data/images/project.png,noun,A project is a type of work that you do for school ora job.
-scare,"Sự mua vội vì hốt hoảng, sự bán chạy vì hốt hoảng hoang mang",data/images/scare.png,verb,To scare someone is to make them feel afraid.
-secret,Điều bí mật,data/images/secret.png,noun,A secret is something that you do not tell other people.
-shout,Tiếng kêu,data/images/shout.png,verb,To shout is to say something loudly.
-smell,"Mùi thối, mùi ôi, mùi hôi, mùi ươn, mùi thiu, mùi thối, mùi hỏng",data/images/smell.png,verb,To smell something means to use your nose to sense it.
-terrible,"Dễ sợ, ghê gớm, khủng khiếp",data/images/terrible.png,adj,"If something is terrible, it is very bad."
-worse,"Cái xấu hơn, cái tệ hơn, cái tồi hơn",data/images/worse.png,adj,"If something is worse, it is of poorer quality than another thing."
-alien,Người xa lạ,data/images/alien.png,noun,An alien is a creature from a different world.
-among,"Giữa, ở giữa",data/images/among.png,noun,"If you are among certain things, they are all around you."
-chart,"Bản đồ đi biển, hải đồ",data/images/chart.png,noun,A chart is a list of information.
-cloud,"Mây, đám mây",data/images/cloud.png,noun,A cloud is a group of water drops in the sky.
-comprehend,"Hiểu, lĩnh hội, nhận thức thấu đáo",data/images/comprehend.png,verb,To comprehend something is to understand it.
-describe,"Tả, diễn tả, mô tả, miêu tả",data/images/describe.png,verb,To describe is to say or write what someone or something is like.
-ever,Bao giờ,data/images/ever.png,adv,Ever means at any time.
-fail,Sự hỏng thi,data/images/fail.png,verb,To fail means you do not succeed in what you try to do.
-friendly,"Thân mật, thân thiết, thân thiện",data/images/friendly.png,adj,"Friendly is behaving in a pleasant, kind way toward someone."
-grade,Grát,data/images/grade.png,noun,A grade is a score or mark given to someone’s work.
-instead,"Để thay vào, để thế cho",data/images/instead.png,adv,Instead means in place of.
-library,"Thư viện, phòng đọc sách",data/images/library.png,noun,A library is a place where you go to read books.
-planet,Hành tinh,data/images/planet.png,noun,A planet is a large round thing in space.
-report,Bản báo cáo,data/images/report.png,noun,A report is something students write for school.
-several,Vài,data/images/several.png,adj,Several is more than two but not many.
-solve,Giải quyết (một vấn đề),data/images/solve.png,verb,To solve something is to find an answer to it.
-suddenly,"Thình lình, đột nhiên, đột ngột, bỗng, chợt",data/images/suddenly.png,adv,"If something happens suddenly, it happens quickly and unexpectedly."
-suppose,"Giả sử, giả thiết, giả định",data/images/suppose.png,verb,To suppose is to guess.
-universe,"Vũ trụ, vạn vật",data/images/universe.png,noun,The universe is the known or supposed objects in space.
-view,"Sự nhìn, sự thấy, tầm nhìn, tầm mắt",data/images/view.png,verb,To view is to look at something.
-appropriate,"Thích hợp, thích đáng",data/images/appropriate.png,adj,"When a thing is appropriate, it is right or normal."
-avoid,"Tránh, tránh xa",data/images/avoid.png,verb,To avoid something is to stay away from it.
-behave,"Ăn ở, đối xử, cư xử",data/images/behave.png,verb,"To behave is to act in a particular way, especially to be good."
-calm,"Sự yên lặng, sự êm ả",data/images/calm.png,adj,"When someone is calm, they do not get excited or upset."
-concern,"Sự liên quan đến, sự dính líu đến",data/images/concern.png,noun,Concern is a feeling of worry.
-content,Nội dung,data/images/content.png,adj,To be content is to be happy and not want more.
-expect,"Mong chờ, chờ đợi, ngóng chờ, trông mong",data/images/expect.png,verb,"If you expect something to happen, you believe it will happen."
-frequently,Thường xuyên,data/images/frequently.png,adv,"When something happens frequently, it happens often."
-habit,"Thói quen, tập quán",data/images/habit.png,noun,A habit is a thing that you do often.
-instruct,"Chỉ dẫn, chỉ thị cho",data/images/instruct.png,verb,To instruct is to teach.
-issue,Sự phát ra,data/images/issue.png,noun,An issue is an important topic.
-none,"Không ai, chẳng một ai, không người nào",data/images/none.png,noun,None means not any of someone or something.
-patient,Người bệnh,data/images/patient.png,adj,"If a person is patient, they don’t become angry or upset easily."
-positive,"Điều xác thực, điều có thực",data/images/positive.png,adj,"If something is positive, it is good."
-punish,"Phạt, trừng phạt, trừng trị",data/images/punish.png,verb,To punish means to make someone suffer for breaking the rules or laws.
-represent,"Tiêu biểu cho, tượng trưng cho",data/images/represent.png,verb,To represent is to speak or act for a person or group.
-shake,"Sự rung, sự lắc, sự giũ",data/images/shake.png,verb,To shake is to move back and forth or up and down quickly.
-spread,"Sự trải ra, sự căng ra, sự giăng ra",data/images/spread.png,verb,To spread is to move quickly to more places.
-stroll,"Sự đi dạo, sự đi tản bộ",data/images/stroll.png,verb,To stroll means to walk slowly and calmly.
-village,"Làng, xã",data/images/village.png,noun,A village is a very small town.
-aware,"Biết, nhận thấy, nhận thức thấy",data/images/aware.png,adj,"If you are aware of something, you know about it."
-badly,"Xấu, tồi, dở, bậy",data/images/badly.png,adv,Badly means in a severe or harmful way.
-belong,"Thuộc về, của, thuộc quyền sở hữu",data/images/belong.png,verb,"If something belongs to you, you own it."
-continue,"Tiếp tục, làm tiếp",data/images/continue.png,verb,To continue something is to keep doing it.
-error,"Sự sai lầm, sự sai sót, lỗi",data/images/error.png,noun,An error is something you do wrong.
-experience,Kinh nghiệm,data/images/experience.png,noun,An experience is something you have seen or done.
-field,"Đồng ruộng, cánh đồng",data/images/field.png,noun,A field is a big area of land.
-hurt,"Vết thương, chỗ bị đau",data/images/hurt.png,verb,To hurt is to do something that makes you feel pain.
-judgment,Sự xét xử,data/images/judgment.png,noun,Judgment is the ability to form opinions or decisions.
-likely,"Chắc đúng, có lẽ đúng, có lẽ thật",data/images/likely.png,adv,"If something likely happens, it will probably happen."
-normal,"Tình trạng bình thường, mức bình thường",data/images/normal.png,adj,"If something is normal, it is not strange nor surprising to you."
-rare,"Hiếm, hiếm có, ít có",data/images/rare.png,adj,"If something is rare, you do not see it very often."
-relax,"Nới lỏng, lơi ra",data/images/relax.png,verb,To relax is to rest.
-request,"Lời thỉnh cầu, lời yêu cầu, lời đề nghị",data/images/request.png,verb,To request something is to ask for it.
-reside,"Ở tại, trú ngụ, cư trú",data/images/reside.png,verb,To reside means to live somewhere permanently or for a long time.
-result,Kết quả,data/images/result.png,noun,A result is something that happens because of something else.
-roll,"Cuốn, cuộn, súc, ổ",data/images/roll.png,verb,To roll is to move by turning over and over.
-since,Từ lâu,data/images/since.png,noun,Since is used to talk about a past event still happening now.
-visible,"Thấy được, có thể trông thấy được",data/images/visible.png,adj,"If something is visible, it can be seen."
-wild,Vùng hoang vu,data/images/wild.png,adj,"If something is wild, it is found in nature."
-advantage,"Sự thuận lợi, hoàn cảnh thuận lợi",data/images/advantage.png,noun,An advantage is something that helps you.
-cause,"Nguyên nhân, nguyên do, căn nguyên",data/images/cause.png,verb,To cause is to make something happen.
-choice,"Sự lựa, sự chọn, sự lựa chọn",data/images/choice.png,noun,A choice is the act or possibility of picking something.
-community,"Sở hữu cộng đồng, sở hữu chung",data/images/community.png,noun,A community is a group of people who live together.
-dead,"Những người đã chết, những người đã khuất",data/images/dead.png,adj,To be dead is to not be alive.
-distance,"Khoảng cách, tầm xa",data/images/distance.png,noun,The distance between two things is how far it is between them.
-escape,Sự trốn thoát,data/images/escape.png,verb,To escape is to run away from something bad.
-face,Mặt,data/images/face.png,verb,"If you face a problem, you deal with it."
-follow,Cú đánh theo (bi-a),data/images/follow.png,verb,To follow means to go behind someone and go where they go.
-fright,Sự hoảng sợ,data/images/fright.png,noun,Fright is the feeling of being scared.
-ghost,Ma,data/images/ghost.png,noun,A ghost is the spirit of a dead person.
-individual,Cá nhân,data/images/individual.png,noun,An individual is one person.
-pet,"Cơn giận, cơn giận dỗi",data/images/pet.png,noun,A pet is an animal that lives with people.
-reach,"Sự chìa ra, sự trải ra",data/images/reach.png,verb,To reach means to arrive at a place.
-return,"Sự trở lại, sự trở về, sự quay trở lại",data/images/return.png,verb,To return is to go back to a place.
-survive,Sống lâu hơn,data/images/survive.png,verb,To survive is to stay alive.
-upset,"Sự đổ, sự lật đổ, sự lật úp",data/images/upset.png,adj,To be upset is to be unhappy about something.
-voice,ý kiến,data/images/voice.png,noun,A voice is the sound a person makes when they talk or sing.
-weather,"Thời tiết, tiết trời",data/images/weather.png,noun,"The weather is the condition of the air: hot, rainy, windy, etc."
-wise,"Cách, lối",data/images/wise.png,adj,To be wise is to use experience and intelligence to make good choices.
-allow,"Cho phép, để cho",data/images/allow.png,verb,To allow something to happen means to let it happen.
-announce,"Báo, loan báo, thông tri",data/images/announce.png,verb,To announce something is to make it known.
-beside,"Bên, bên cạnh",data/images/beside.png,noun,"When someone or something is beside you, they are next to you."
-challenge,Sự thách thức,data/images/challenge.png,noun,A challenge is something difficult to complete.
-claim,Sự cho là,data/images/claim.png,verb,To claim means to say that something is true.
-condition,Điều kiện,data/images/condition.png,noun,The condition of someone or something is the state that they are in.
-contribute,"Đóng góp, góp phần",data/images/contribute.png,verb,To contribute to something means to do something to make it successful.
-difference,"Sự khác nhau, tình trạng khác nhau",data/images/difference.png,noun,A difference is a way that something is not like other things.
-divide,Đường chia nước,data/images/divide.png,verb,To divide something is to make it into smaller parts.
-expert,"Nhà chuyên môn, chuyên gia, chuyên viên",data/images/expert.png,noun,An expert is someone who is very good at doing something.
-famous,"Nổi tiếng, nổi danh, trứ danh",data/images/famous.png,adj,"If someone or something is famous, they are known to many people."
-force,"Sức, lực, sức mạnh",data/images/force.png,noun,Force is a person’s strength or power.
-harm,"Hại, tai hại, tổn hao, thiệt hại",data/images/harm.png,noun,Harm is hurt or problems caused to someone or something.
-lay,"bài thơ ngắn, bài vè ngắn",data/images/lay.png,verb,To lay means to put or place in a horizontal or flat position.
-peace,"Hoà bình, thái bình, sự hoà thuận",data/images/peace.png,noun,Peace is a time without war.
-prince,Hoàng tử,data/images/prince.png,noun,A prince is the son of a king.
-protect,"Bảo vệ, bảo hộ, che chở",data/images/protect.png,verb,To protect someone is to stop them from getting hurt.
-sense,Giác quan,data/images/sense.png,verb,To sense something is to know about it without being told.
-sudden,"Thình lình, đột ngột",data/images/sudden.png,adj,"When something is sudden, it happens very quickly."
-therefore,"Bởi vậy, cho nên, vì thế, vậy thì, thành thử, thành ra",data/images/therefore.png,adv,Therefore means for this reason.
-accept,"Nhận, chấp nhận, chấp thuận",data/images/accept.png,verb,To accept something that is offered is to take it.
-arrange,"Sắp xếp, sắp đặt, sửa soạn",data/images/arrange.png,verb,To arrange things is to put them in the right place.
-attend,"Dự, có mặt",data/images/attend.png,verb,To attend something is to go to it.
-balance,Cái cân,data/images/balance.png,verb,To balance something is to keep it from falling.
-contrast,"sự tương phản, sự trái ngược (giữa)",data/images/contrast.png,noun,A contrast is the sharp difference between two things.
-encourage,"Làm can đảm, làm mạnh dạn",data/images/encourage.png,verb,To encourage someone is to make them want to do something.
-familiar,"Bạn thân, người thân cận, người quen thuộc",data/images/familiar.png,adj,"If someone or something is familiar to you, you know them well."
-grab,Cái chộp,data/images/grab.png,verb,To grab is to take a hold of someone or something suddenly.
-hang,"Sự cúi xuống, sự gục xuống",data/images/hang.png,verb,To hang something is to keep it above the ground.
-huge,"To lớn, đồ sộ, khổng lồ",data/images/huge.png,adj,"If something is huge, it is very big."
-necessary,Những thứ cần dùng,data/images/necessary.png,adj,"If something is necessary, you must do it."
-pattern,"Kiểu mẫu, gương mẫu",data/images/pattern.png,noun,A pattern is a way in which something is done or organized.
-propose,"Đề nghị, đề xuất, đưa ra",data/images/propose.png,verb,To propose something is to say that it should be done.
-purpose,"Mục đích, ý định",data/images/purpose.png,noun,A purpose is the reason that you do something.
-release,"Sự thả, sự phóng thích",data/images/release.png,verb,To release something is to stop holding it.
-require,"Đòi hỏi, yêu cầu",data/images/require.png,verb,To require something is to say that it is necessary.
-single,đơn lẻ,data/images/single.png,adj,"If something is single, then there is only one."
-success,"Sự thành công, sự thắng lợi",data/images/success.png,noun,Success is doing something well that you choose to do.
-tear,"Nước mắt, lệ",data/images/tear.png,verb,To tear something means to pull it apart.
-theory,"Thuyết, học thuyết",data/images/theory.png,noun,A theory is an idea about how something works.
-against,"Chống lại, ngược lại, phản đối",data/images/against.png,noun,To be against something is to be touching it or opposed to it.
-beach,Bãi biển,data/images/beach.png,noun,The beach is a sandy or rocky place by the ocean.
-damage,"Mối hại, điều hại, điều bất lợi",data/images/damage.png,verb,To damage something is to break it.
-discover,"Khám phá ra, tìm ra, phát hiện ra, nhận ra",data/images/discover.png,verb,To discover something is to find it for the first time.
-emotion,Cảm xúc,data/images/emotion.png,noun,An emotion is how you feel.
-fix,Tình thế khó khăn,data/images/fix.png,verb,To fix something is to make it work.
-frank,Chữ ký miễn cước,data/images/frank.png,adj,"If you are frank, you are being very honest."
-identify,"Đồng nhất hoá, coi như nhau",data/images/identify.png,verb,To identify something is to be able to name it.
-island,Hòn đảo,data/images/island.png,noun,An island is land in the middle of water.
-ocean,"Đại dương, biển",data/images/ocean.png,noun,The ocean is all of the salt water that surrounds land.
-perhaps,"Có lẽ, có thể",data/images/perhaps.png,adv,Perhaps is used when you say that something could happen.
-pleasant,"Dễ chịu, thú vị, làm thích ý, vừa ý, đẹp hay, vui, êm đềm, dịu dàng",data/images/pleasant.png,adj,"If something is pleasant, you enjoy it."
-prevent,Ngăn ngừa,data/images/prevent.png,verb,To prevent something is to stop it from happening.
-rock,Đá,data/images/rock.png,noun,A rock is a hard thing in the dirt.
-save,Sự phá bóng cứu nguy (chặn không cho đối phương ghi bàn) (bóng đá),data/images/save.png,verb,To save something is to keep it from being hurt.
-step,"Bước, bước đi",data/images/step.png,verb,To step is to walk.
-still,"Sự yên lặng, sự yên tĩnh, sự tĩnh mịch",data/images/still.png,adv,Still is used when you say that a situation keeps going on.
-taste,Vị,data/images/taste.png,noun,A taste is the flavor something makes in your mouth.
-throw,"Sự ném, sự vứt, sự quăng, sự liệng",data/images/throw.png,verb,To throw something is to use your hand to make it go through the air.
-wave,Đợt,data/images/wave.png,noun,A wave is a line of water that moves higher than the rest of the water.
-benefit,"Lợi, lợi ích",data/images/benefit.png,noun,A benefit is a good thing.
-certain,"Chắc, chắc chắn",data/images/certain.png,adj,"If you are certain about something, you know it is true."
-chance,"Sự may rủi, sự tình cờ",data/images/chance.png,noun,A chance is an opportunity to do something.
-effect,Kết quả,data/images/effect.png,noun,An effect is a change made by something else.
-essential,Yếu tố cần thiết,data/images/essential.png,adj,"If something is essential, it is very important and necessary."
-far,Nơi xa,data/images/far.png,adj,"If something is far, it is not close."
-focus,Tiêu điểm,data/images/focus.png,verb,To focus on something is to think about it and pay attention to it.
-function,Chức năng,data/images/function.png,noun,The function of something is what it does.
-grass,Cỏ,data/images/grass.png,noun,Grass is the green leaves that cover the ground.
-guard,Sự đề phòng,data/images/guard.png,verb,To guard something is to take care of it.
-image,Hình tượng,data/images/image.png,verb,The image of something is a picture of it.
-immediate,Trực tiếp,data/images/immediate.png,adj,"If something is immediate, it happens quickly."
-primary,Điều đầu tiên,data/images/primary.png,adj,"If something is primary, it is the most important thing."
-proud,"kiêu ngạo, kiêu căng, kiêu hãnh, tự đắc",data/images/proud.png,adj,"If someone feels proud, they are happy about what they have done."
-remain,"Đồ thừa, cái còn lại",data/images/remain.png,verb,To remain somewhere is to stay there.
-rest,Sự nghỉ ngơi,data/images/rest.png,verb,To rest is to stop being active while the body gets back its strength.
-separate,Vặt rời,data/images/separate.png,verb,"If two things are separate, they are not together."
-site,"Nơi, chỗ, vị trí",data/images/site.png,noun,A site is a place.
-tail,"Đuôi, đoạn cuối, đoạn chót",data/images/tail.png,noun,"A tail is a part of an animal’s body, sticking out from its rear or back."
-trouble,"Điều lo lắng, điều phiền muộn",data/images/trouble.png,noun,Trouble is a problem ora difficulty.
+afraid,sợ hãi,data/images/afraid.png,adj,"When someone is afraid, they feel fear."
+agree,đồng ý,data/images/agree.png,verb,To agree is to say “yes” or to think the same way.
+angry,tức giận,data/images/angry.png,adj,"When someone is angry, they may want to speak loudly or fight."
+arrive,đến nơi,data/images/arrive.png,verb,To arrive is to get to or reach some place.
+attack,tấn công,data/images/attack.png,verb,To attack is to try to fight or to hurt.
+bottom,phần đáy,data/images/bottom.png,noun,The bottom is the lowest part.
+clever,thông minh,data/images/clever.png,adj,"When someone is clever, they can solve a hard puzzle or problem."
+cruel,tàn nhẫn,data/images/cruel.png,adj,"When someone is cruel, they do bad things to hurt others."
+finally,cuối cùng,data/images/finally.png,adv,"If something happens finally, it happens after a longtime or at the end."
+hide,ẩn nấp,data/images/hide.png,verb,To hide is to try not to let others see you.
+hunt,săn mồi,data/images/hunt.png,verb,To hunt is to look for or search for an animal to kill.
+lot,số lượng lớn,data/images/lot.png,noun,"A lot means a large number or amount of people, animals, things, etc."
+middle,phần giữa,data/images/middle.png,noun,The middle of something is the center or halfway point.
+moment,khoảnh khắc,data/images/moment.png,noun,A moment is a second or a very short time.
+pleased,hài lòng,data/images/pleased.png,adj,"When someone is pleased, they are happy."
+promise,hứa hẹn,data/images/promise.png,verb,To promise is to say you will do something for sure.
+reply,trả lời,data/images/reply.png,verb,To reply is to give an answer or say back to someone.
+safe,an toàn,data/images/safe.png,adj,"When a person is safe, they are not in danger."
+trick,trò lừa,data/images/trick.png,noun,A trick is something you do to fool another person.
+well,tốt đẹp,data/images/well.png,adv,You use well to say that something was done in a good way.
+adventure,cuộc phiêu lưu,data/images/adventure.png,noun,An adventure is a fun or exciting thing that you do.
+approach,tiến lại gần,data/images/approach.png,verb,To approach something means to move close to it.
+carefully,cẩn thận,data/images/carefully.png,adv,"Carefully means with great attention, especially to detail or safety."
+chemical,hóa chất,data/images/chemical.png,noun,A chemical is something that scientists use in chemistry.
+create,tạo ra,data/images/create.png,verb,To create means to make something new.
+evil,xấu xa,data/images/evil.png,adj,"Evil describes something or someone bad or cruel, not good."
+experiment,thí nghiệm,data/images/experiment.png,noun,An experiment is a test that you do to see what will happen.
+kill,giết chết,data/images/kill.png,verb,To kill someone or something is to make them die.
+laboratory,phòng thí nghiệm,data/images/laboratory.png,noun,A laboratory is a room where a scientist works.
+laugh,tiếng cười,data/images/laugh.png,noun,Laugh is the sound made when someone is happy or a funny thing occurs.
+loud,to lớn,data/images/loud.png,adj,"If a sound is loud, it is strong and very easy to hear."
+nervous,lo lắng,data/images/nervous.png,adj,"When a person is nervous, they think something bad will happen."
+noise,tiếng ồn,data/images/noise.png,noun,A noise is an unpleasant sound.
+project,dự án,data/images/project.png,noun,A project is a type of work that you do for school ora job.
+scare,làm sợ,data/images/scare.png,verb,To scare someone is to make them feel afraid.
+secret,bí mật,data/images/secret.png,noun,A secret is something that you do not tell other people.
+shout,hét lên,data/images/shout.png,verb,To shout is to say something loudly.
+smell,ngửi,data/images/smell.png,verb,To smell something means to use your nose to sense it.
+terrible,kinh khủng,data/images/terrible.png,adj,"If something is terrible, it is very bad."
+worse,tệ hơn,data/images/worse.png,adj,"If something is worse, it is of poorer quality than another thing."
+alien,sinh vật ngoài hành tinh,data/images/alien.png,noun,An alien is a creature from a different world.
+among,ở giữa,data/images/among.png,noun,"If you are among certain things, they are all around you."
+chart,bảng thông tin,data/images/chart.png,noun,A chart is a list of information.
+cloud,đám mây,data/images/cloud.png,noun,A cloud is a group of water drops in the sky.
+comprehend,hiểu được,data/images/comprehend.png,verb,To comprehend something is to understand it.
+describe,mô tả,data/images/describe.png,verb,To describe is to say or write what someone or something is like.
+ever,bao giờ,data/images/ever.png,adv,Ever means at any time.
+fail,thất bại,data/images/fail.png,verb,To fail means you do not succeed in what you try to do.
+friendly,thân thiện,data/images/friendly.png,adj,"Friendly is behaving in a pleasant, kind way toward someone."
+grade,điểm số,data/images/grade.png,noun,A grade is a score or mark given to someone’s work.
+instead,thay vào đó,data/images/instead.png,adv,Instead means in place of.
+library,thư viện,data/images/library.png,noun,A library is a place where you go to read books.
+planet,hành tinh,data/images/planet.png,noun,A planet is a large round thing in space.
+report,bài báo cáo,data/images/report.png,noun,A report is something students write for school.
+several,vài,data/images/several.png,adj,Several is more than two but not many.
+solve,giải quyết,data/images/solve.png,verb,To solve something is to find an answer to it.
+suddenly,đột ngột,data/images/suddenly.png,adv,"If something happens suddenly, it happens quickly and unexpectedly."
+suppose,đoán rằng,data/images/suppose.png,verb,To suppose is to guess.
+universe,vũ trụ,data/images/universe.png,noun,The universe is the known or supposed objects in space.
+view,nhìn xem,data/images/view.png,verb,To view is to look at something.
+appropriate,phù hợp,data/images/appropriate.png,adj,"When a thing is appropriate, it is right or normal."
+avoid,tránh né,data/images/avoid.png,verb,To avoid something is to stay away from it.
+behave,cư xử đúng mực,data/images/behave.png,verb,"To behave is to act in a particular way, especially to be good."
+calm,bình tĩnh,data/images/calm.png,adj,"When someone is calm, they do not get excited or upset."
+concern,nỗi lo lắng,data/images/concern.png,noun,Concern is a feeling of worry.
+content,hài lòng,data/images/content.png,adj,To be content is to be happy and not want more.
+expect,kỳ vọng,data/images/expect.png,verb,"If you expect something to happen, you believe it will happen."
+frequently,thường xuyên,data/images/frequently.png,adv,"When something happens frequently, it happens often."
+habit,thói quen,data/images/habit.png,noun,A habit is a thing that you do often.
+instruct,dạy dỗ,data/images/instruct.png,verb,To instruct is to teach.
+issue,vấn đề quan trọng,data/images/issue.png,noun,An issue is an important topic.
+none,không có gì,data/images/none.png,noun,None means not any of someone or something.
+patient,kiên nhẫn,data/images/patient.png,adj,"If a person is patient, they don’t become angry or upset easily."
+positive,tích cực,data/images/positive.png,adj,"If something is positive, it is good."
+punish,trừng phạt,data/images/punish.png,verb,To punish means to make someone suffer for breaking the rules or laws.
+represent,đại diện,data/images/represent.png,verb,To represent is to speak or act for a person or group.
+shake,rung lắc,data/images/shake.png,verb,To shake is to move back and forth or up and down quickly.
+spread,lan rộng,data/images/spread.png,verb,To spread is to move quickly to more places.
+stroll,đi dạo,data/images/stroll.png,verb,To stroll means to walk slowly and calmly.
+village,làng,data/images/village.png,noun,A village is a very small town.
+aware,nhận thức được,data/images/aware.png,adj,"If you are aware of something, you know about it."
+badly,nghiêm trọng,data/images/badly.png,adv,Badly means in a severe or harmful way.
+belong,thuộc về,data/images/belong.png,verb,"If something belongs to you, you own it."
+continue,tiếp tục,data/images/continue.png,verb,To continue something is to keep doing it.
+error,lỗi sai,data/images/error.png,noun,An error is something you do wrong.
+experience,trải nghiệm,data/images/experience.png,noun,An experience is something you have seen or done.
+field,cánh đồng,data/images/field.png,noun,A field is a big area of land.
+hurt,gây đau,data/images/hurt.png,verb,To hurt is to do something that makes you feel pain.
+judgment,khả năng phán đoán,data/images/judgment.png,noun,Judgment is the ability to form opinions or decisions.
+likely,có thể xảy ra,data/images/likely.png,adv,"If something likely happens, it will probably happen."
+normal,bình thường,data/images/normal.png,adj,"If something is normal, it is not strange nor surprising to you."
+rare,hiếm gặp,data/images/rare.png,adj,"If something is rare, you do not see it very often."
+relax,nghỉ ngơi,data/images/relax.png,verb,To relax is to rest.
+request,yêu cầu,data/images/request.png,verb,To request something is to ask for it.
+reside,cư trú,data/images/reside.png,verb,To reside means to live somewhere permanently or for a long time.
+result,kết quả,data/images/result.png,noun,A result is something that happens because of something else.
+roll,lăn,data/images/roll.png,verb,To roll is to move by turning over and over.
+since,kể từ khi,data/images/since.png,noun,Since is used to talk about a past event still happening now.
+visible,nhìn thấy được,data/images/visible.png,adj,"If something is visible, it can be seen."
+wild,hoang dã,data/images/wild.png,adj,"If something is wild, it is found in nature."
+advantage,lợi thế,data/images/advantage.png,noun,An advantage is something that helps you.
+cause,gây ra,data/images/cause.png,verb,To cause is to make something happen.
+choice,sự lựa chọn,data/images/choice.png,noun,A choice is the act or possibility of picking something.
+community,cộng đồng,data/images/community.png,noun,A community is a group of people who live together.
+dead,đã chết,data/images/dead.png,adj,To be dead is to not be alive.
+distance,khoảng cách,data/images/distance.png,noun,The distance between two things is how far it is between them.
+escape,trốn thoát,data/images/escape.png,verb,To escape is to run away from something bad.
+face,đối mặt,data/images/face.png,verb,"If you face a problem, you deal with it."
+follow,đi theo,data/images/follow.png,verb,To follow means to go behind someone and go where they go.
+fright,nỗi sợ hãi,data/images/fright.png,noun,Fright is the feeling of being scared.
+ghost,bóng ma,data/images/ghost.png,noun,A ghost is the spirit of a dead person.
+individual,cá nhân,data/images/individual.png,noun,An individual is one person.
+pet,thú cưng,data/images/pet.png,noun,A pet is an animal that lives with people.
+reach,đến nơi,data/images/reach.png,verb,To reach means to arrive at a place.
+return,quay trở lại,data/images/return.png,verb,To return is to go back to a place.
+survive,sống sót,data/images/survive.png,verb,To survive is to stay alive.
+upset,buồn bã,data/images/upset.png,adj,To be upset is to be unhappy about something.
+voice,giọng nói,data/images/voice.png,noun,A voice is the sound a person makes when they talk or sing.
+weather,thời tiết,data/images/weather.png,noun,"The weather is the condition of the air: hot, rainy, windy, etc."
+wise,khôn ngoan,data/images/wise.png,adj,To be wise is to use experience and intelligence to make good choices.
+allow,cho phép,data/images/allow.png,verb,To allow something to happen means to let it happen.
+announce,thông báo,data/images/announce.png,verb,To announce something is to make it known.
+beside,bên cạnh,data/images/beside.png,noun,"When someone or something is beside you, they are next to you."
+challenge,thử thách,data/images/challenge.png,noun,A challenge is something difficult to complete.
+claim,tuyên bố,data/images/claim.png,verb,To claim means to say that something is true.
+condition,tình trạng,data/images/condition.png,noun,The condition of someone or something is the state that they are in.
+contribute,đóng góp,data/images/contribute.png,verb,To contribute to something means to do something to make it successful.
+difference,sự khác biệt,data/images/difference.png,noun,A difference is a way that something is not like other things.
+divide,chia nhỏ,data/images/divide.png,verb,To divide something is to make it into smaller parts.
+expert,chuyên gia,data/images/expert.png,noun,An expert is someone who is very good at doing something.
+famous,nổi tiếng,data/images/famous.png,adj,"If someone or something is famous, they are known to many people."
+force,sức mạnh,data/images/force.png,noun,Force is a person’s strength or power.
+harm,tổn hại,data/images/harm.png,noun,Harm is hurt or problems caused to someone or something.
+lay,đặt nằm xuống,data/images/lay.png,verb,To lay means to put or place in a horizontal or flat position.
+peace,hòa bình,data/images/peace.png,noun,Peace is a time without war.
+prince,hoàng tử,data/images/prince.png,noun,A prince is the son of a king.
+protect,bảo vệ,data/images/protect.png,verb,To protect someone is to stop them from getting hurt.
+sense,cảm nhận,data/images/sense.png,verb,To sense something is to know about it without being told.
+sudden,đột ngột,data/images/sudden.png,adj,"When something is sudden, it happens very quickly."
+therefore,vì vậy,data/images/therefore.png,adv,Therefore means for this reason.
+accept,chấp nhận,data/images/accept.png,verb,To accept something that is offered is to take it.
+arrange,sắp xếp,data/images/arrange.png,verb,To arrange things is to put them in the right place.
+attend,tham dự,data/images/attend.png,verb,To attend something is to go to it.
+balance,giữ thăng bằng,data/images/balance.png,verb,To balance something is to keep it from falling.
+contrast,sự tương phản,data/images/contrast.png,noun,A contrast is the sharp difference between two things.
+encourage,khuyến khích,data/images/encourage.png,verb,To encourage someone is to make them want to do something.
+familiar,quen thuộc,data/images/familiar.png,adj,"If someone or something is familiar to you, you know them well."
+grab,nắm lấy,data/images/grab.png,verb,To grab is to take a hold of someone or something suddenly.
+hang,treo lên,data/images/hang.png,verb,To hang something is to keep it above the ground.
+huge,khổng lồ,data/images/huge.png,adj,"If something is huge, it is very big."
+necessary,cần thiết,data/images/necessary.png,adj,"If something is necessary, you must do it."
+pattern,khuôn mẫu,data/images/pattern.png,noun,A pattern is a way in which something is done or organized.
+propose,đề xuất,data/images/propose.png,verb,To propose something is to say that it should be done.
+purpose,mục đích,data/images/purpose.png,noun,A purpose is the reason that you do something.
+release,thả ra,data/images/release.png,verb,To release something is to stop holding it.
+require,yêu cầu,data/images/require.png,verb,To require something is to say that it is necessary.
+single,duy nhất,data/images/single.png,adj,"If something is single, then there is only one."
+success,thành công,data/images/success.png,noun,Success is doing something well that you choose to do.
+tear,xé rách,data/images/tear.png,verb,To tear something means to pull it apart.
+theory,lý thuyết,data/images/theory.png,noun,A theory is an idea about how something works.
+against,chống lại,data/images/against.png,noun,To be against something is to be touching it or opposed to it.
+beach,bãi biển,data/images/beach.png,noun,The beach is a sandy or rocky place by the ocean.
+damage,gây hư hại,data/images/damage.png,verb,To damage something is to break it.
+discover,khám phá,data/images/discover.png,verb,To discover something is to find it for the first time.
+emotion,cảm xúc,data/images/emotion.png,noun,An emotion is how you feel.
+fix,sửa chữa,data/images/fix.png,verb,To fix something is to make it work.
+frank,thẳng thắn,data/images/frank.png,adj,"If you are frank, you are being very honest."
+identify,xác định,data/images/identify.png,verb,To identify something is to be able to name it.
+island,hòn đảo,data/images/island.png,noun,An island is land in the middle of water.
+ocean,đại dương,data/images/ocean.png,noun,The ocean is all of the salt water that surrounds land.
+perhaps,có lẽ,data/images/perhaps.png,adv,Perhaps is used when you say that something could happen.
+pleasant,dễ chịu,data/images/pleasant.png,adj,"If something is pleasant, you enjoy it."
+prevent,ngăn chặn,data/images/prevent.png,verb,To prevent something is to stop it from happening.
+rock,tảng đá,data/images/rock.png,noun,A rock is a hard thing in the dirt.
+save,cứu giúp,data/images/save.png,verb,To save something is to keep it from being hurt.
+step,bước đi,data/images/step.png,verb,To step is to walk.
+still,vẫn còn,data/images/still.png,adv,Still is used when you say that a situation keeps going on.
+taste,hương vị,data/images/taste.png,noun,A taste is the flavor something makes in your mouth.
+throw,ném,data/images/throw.png,verb,To throw something is to use your hand to make it go through the air.
+wave,con sóng,data/images/wave.png,noun,A wave is a line of water that moves higher than the rest of the water.
+benefit,lợi ích,data/images/benefit.png,noun,A benefit is a good thing.
+certain,chắc chắn,data/images/certain.png,adj,"If you are certain about something, you know it is true."
+chance,cơ hội,data/images/chance.png,noun,A chance is an opportunity to do something.
+effect,tác động,data/images/effect.png,noun,An effect is a change made by something else.
+essential,thiết yếu,data/images/essential.png,adj,"If something is essential, it is very important and necessary."
+far,xa,data/images/far.png,adj,"If something is far, it is not close."
+focus,tập trung vào,data/images/focus.png,verb,To focus on something is to think about it and pay attention to it.
+function,chức năng,data/images/function.png,noun,The function of something is what it does.
+grass,cỏ,data/images/grass.png,noun,Grass is the green leaves that cover the ground.
+guard,bảo vệ,data/images/guard.png,verb,To guard something is to take care of it.
+image,hình ảnh,data/images/image.png,verb,The image of something is a picture of it.
+immediate,ngay lập tức,data/images/immediate.png,adj,"If something is immediate, it happens quickly."
+primary,chủ yếu,data/images/primary.png,adj,"If something is primary, it is the most important thing."
+proud,tự hào,data/images/proud.png,adj,"If someone feels proud, they are happy about what they have done."
+remain,ở lại,data/images/remain.png,verb,To remain somewhere is to stay there.
+rest,nghỉ ngơi,data/images/rest.png,verb,To rest is to stop being active while the body gets back its strength.
+separate,tách ra,data/images/separate.png,verb,"If two things are separate, they are not together."
+site,địa điểm,data/images/site.png,noun,A site is a place.
+tail,cái đuôi,data/images/tail.png,noun,"A tail is a part of an animal’s body, sticking out from its rear or back."
+trouble,rắc rối,data/images/trouble.png,noun,Trouble is a problem ora difficulty.
 anymore,nữa,data/images/anymore.png,adv,Anymore means any longer.
-asleep,"Ngủ, đang ngủ",data/images/asleep.png,adj,"When a person is asleep, they are not awake."
-berry,Quả mọng,data/images/berry.png,noun,A berry is a small round fruit that grows on certain plants and trees.
-collect,Tập hợp lại,data/images/collect.png,verb,To collect things is to group them together all in one place.
-compete,"đua tranh, ganh đua, cạnh tranh, tranh tài",data/images/compete.png,verb,To compete is to try to be better than someone.
-conversation,Sự nói chuyện,data/images/conversation.png,noun,A conversation is a talk between people.
-creature,"Sinh vật, loài vật",data/images/creature.png,noun,A creature is any living thing.
-decision,"Sự quyết định, quyết nghị",data/images/decision.png,noun,A decision is a choice.
-either,"Mỗi người (trong hai), mỗi vật (trong hai)",data/images/either.png,noun,Either is used with “or” to say there are two or more possibilities.
-forest,Rừng,data/images/forest.png,noun,A forest is a place with lots of trees and animals.
-ground,"Mặt đất, đất",data/images/ground.png,noun,The ground is the top part of the Earth that we walk on.
-introduce,Giới thiệu,data/images/introduce.png,verb,To introduce someone or something is to say who they are.
-marry,"Lấy vợ cho, lấy chồng cho, gả, làm lễ cưới cho ở nhà thờ",data/images/marry.png,verb,To marry is to legally become husband and wife.
-prepare,"Sửa soạn sắm sửa, chuẩn bị, dự bị",data/images/prepare.png,verb,To prepare is to get ready for something.
-sail,Buồm,data/images/sail.png,verb,To sail is to move a boat on the water.
-serious,"Đứng đắn, nghiêm trang, nghiêm nghị",data/images/serious.png,adj,"When something is serious, it is bad or unsafe."
-spend,"Tiêu, tiêu pha",data/images/spend.png,verb,To spend is to use time doing something or being somewhere.
-strange,"Lạ, xa lạ, không quen biết",data/images/strange.png,adj,"When something is strange, it is not normal."
-truth,"Sự thật, lẽ phải, chân lý",data/images/truth.png,noun,The truth is a fact or something that is right.
-wake,Lằn tàu,data/images/wake.png,verb,To wake is to not be sleeping anymore.
-alone,"Một mình, trơ trọi, cô độc, đơn độc",data/images/alone.png,adj,"If someone is alone, they are not with another person."
-apartment,"Căn phòng, buồng",data/images/apartment.png,noun,An apartment is a set of rooms in a building where people live.
-article,Bài báo,data/images/article.png,noun,An article is a story in a newspaper or magazine.
-artist,Nghệ sĩ,data/images/artist.png,noun,"An artist is a person who paints, draws, or makes sculptures."
-attitude,"Thái độ, quan điểm",data/images/attitude.png,noun,Someone’s attitude is the way they feel and think.
-compare,Sự so sánh,data/images/compare.png,verb,To compare means to say how two things are the same and different.
-judge,"Quan toà, thẩm phán",data/images/judge.png,verb,To judge something is to say if it is good or bad.
-magazine,Tạp chí,data/images/magazine.png,noun,"A magazine is a regular publication with news, stories, and articles."
-material,"Chất, nguyên liệu, vật liệu, tài liệu",data/images/material.png,noun,A material is what is used to make something.
-meal,Bữa ăn,data/images/meal.png,noun,"A meal is a time when food is eaten like breakfast, lunch, or dinner."
-method,"Phương pháp, cách thức",data/images/method.png,noun,A method is the way to do something.
-neighbor,dạng chính tả tiêu chuẩn Mỹ của neighbour,data/images/neighbor.png,noun,A neighbor is a person who lives near you.
-professional,"Chuyên gia, người chuyên nghiệp",data/images/professional.png,adj,"If something is professional, it deals with work that uses special skills."
-profit,"Lợi, lợi ích, bổ ích",data/images/profit.png,noun,A profit is the extra money you make when you sell something.
-quality,"Chất, chất lượng, phẩm chất",data/images/quality.png,noun,The quality of something is how good it is.
-shape,"Hình, hình dạng, hình thù",data/images/shape.png,noun,A shape is a simple form like a square or circle.
-space,"Không gian, không trung, khoảng không, vũ trụ: vùng bên ngoài khí quyển của hành tinh, có mật độ vật chất thấp gần bằng chân không",data/images/space.png,noun,A space is an empty area.
-stair,Bậc thang,data/images/stair.png,noun,Stairs are the things that are used to go up in a building.
-symbol,Vật tượng trưng,data/images/symbol.png,noun,A symbol is a thing that stands for something else.
-thin,"Mỏng, mảnh",data/images/thin.png,adj,"If someone or something is thin, they are not fat."
-blood,"Máu, huyết",data/images/blood.png,noun,Blood is the red liquid in your body.
-burn,"Đốt cháy, tạo ra phản ứng hóa học giữa vật thể và ôxy trong không khí (thường kèm theo việc sinh ra lửa)",data/images/burn.png,verb,To burn something is to set it on fire.
-cell,Phòng nhỏ,data/images/cell.png,noun,A cell is a small room where a person is locked in.
-contain,"Chứa đựng, bao hàm, gồm có, bao gồm",data/images/contain.png,verb,To contain something is to have it inside.
-correct,"Đúng, chính xác",data/images/correct.png,adj,To be correct is to be right.
-crop,"Vụ, mùa",data/images/crop.png,noun,A crop is food that a farmer grows.
-demand,"Sự đòi hỏi, sự yêu cầu",data/images/demand.png,verb,To demand something is to say strongly that you want it.
-equal,"Người ngang hàng, người ngang tài ngang sức",data/images/equal.png,adj,To be equal is to be the same.
-feed,"Sự ăn, sự cho ăn",data/images/feed.png,verb,To feed is to give food.
-hole,"Lỗ, lỗ thủng",data/images/hole.png,noun,A hole is an opening in something.
-increase,"Sự tăng, sự tăng thêm",data/images/increase.png,verb,To increase something is to make it larger or more.
-lord,"Lãnh chúa, chúa tể, vua",data/images/lord.png,noun,"Long ago, a lord was a man in charge of a town."
-owe,"Nợ, hàm ơn",data/images/owe.png,verb,To owe is to have to pay or give back something received from another.
-position,Vị trí,data/images/position.png,noun,A position is the way something is placed.
-raise,Sự nâng lên,data/images/raise.png,verb,To raise something is to lift it up.
-responsible,Chịu trách nhiệm,data/images/responsible.png,adj,"If a person is responsible, they do the right things."
-sight,"Sự nhìn, thị lực",data/images/sight.png,noun,A sight is something interesting to see.
-spot,"Dấu, đốm, vết",data/images/spot.png,noun,A spot is a place where something happens.
-structure,"Kết cấu, cấu trúc",data/images/structure.png,noun,A structure is a building.
-whole,"Toàn bộ, tất cả, toàn thể",data/images/whole.png,adj,Whole means all of something.
-coach,Toa hành khách,data/images/coach.png,noun,A coach is a person who teaches sports.
-control,"Quyền hành, quyền lực, quyền chỉ huy",data/images/control.png,verb,To control something is to make it do what you want.
-description,"Sự tả, sự diễn tả, sự mô tả, sự miêu tả",data/images/description.png,noun,A description of someone or something says what they are like.
-direct,Chỉ đường,data/images/direct.png,adj,"If something is direct, it goes straight between two places."
-exam,(viết tắt) của examination,data/images/exam.png,noun,An exam is a test.
-example,"Thí dụ, ví dụ",data/images/example.png,noun,An example of something is a thing that is typical of it.
-limit,"Giới hạn, hạn độ",data/images/limit.png,noun,A limit is the largest or smallest amount of something that you allow.
-local,Người dân địa phương,data/images/local.png,adj,"If something is local, it is nearby."
-magical,"Ma thuật, yêu thuật",data/images/magical.png,adj,Magical describes a quality that makes someone or something special.
-mail,Áo giáp,data/images/mail.png,noun,Mail is letters and other things sent to people.
-novel,"Tiểu thuyết, truyện",data/images/novel.png,noun,A novel is a book that tells a story.
-outline,"Nét ngoài, đường nét",data/images/outline.png,noun,An outline is the plan for a story or essay.
-poet,"Nhà thơ, thi sĩ",data/images/poet.png,noun,A poet is a person who writes poems.
-print,Chữ in,data/images/print.png,verb,To print something is to put it onto paper.
-scene,Nơi xảy ra,data/images/scene.png,noun,A scene is one part of a book or movie.
-sheet,Khăn trải giường,data/images/sheet.png,noun,A sheet is a thin flat piece of paper.
-silly,"Người ngờ nghệch, người ngớ ngẩn, người khờ dại",data/images/silly.png,adj,"If someone or something is silly, they show a lack of thought."
-store,"Sự có nhiều, sự dồi dào",data/images/store.png,noun,A store is a place where you can buy things.
-suffer,"Chịu, bị",data/images/suffer.png,verb,To suffer is to feel pain.
-technology,Kỹ thuật,data/images/technology.png,noun,Technology is new things made by using science.
-across,"Qua, ngang, ngang qua",data/images/across.png,noun,To go across something is to go to the other side of it.
-breathe,"Hít, thở",data/images/breathe.png,verb,To breathe means to let air go in and out of your body.
-characteristic,"Đặc tính, đặc điểm",data/images/characteristic.png,noun,A characteristic is something that shows what a person or a thing is like.
-consume,"Dùng, tiêu thụ",data/images/consume.png,verb,To consume something means to eat or drink it.
-excite,"Kích thích ((nghĩa đen) & (nghĩa bóng)), kích động",data/images/excite.png,verb,To excite someone means to make them happy and interested.
-extreme,Giới hạn tuyệt đối,data/images/extreme.png,adj,"If something is extreme, it is in a large amount or degree."
-fear,"Sự sợ, sự sợ hãi",data/images/fear.png,noun,Fear is the feeling of being afraid.
-fortunate,"May mắn, có phúc, tốt số",data/images/fortunate.png,adj,"If you are fortunate, you are lucky."
-happen,"Xảy đến, xảy ra",data/images/happen.png,verb,"If someone happens to do something, they do it by chance."
-length,"Bề dài, chiều dài, độ dài",data/images/length.png,noun,The length of something is how long it is from one end to the other.
-mistake,"Lỗi, sai lầm, lỗi lầm",data/images/mistake.png,noun,A mistake is something you do wrong.
-observe,"Quan sát, nhận xét, theo dõi",data/images/observe.png,verb,To observe something is to watch it.
-opportunity,"Cơ hội, thời cơ",data/images/opportunity.png,noun,An opportunity is a chance to do something.
-prize,"Giải thưởng, phần thưởng",data/images/prize.png,noun,A prize is something of value that is given to the winner.
-race,Nòi,data/images/race.png,noun,A race is a contest to see who is the fastest.
-realize,"Bán được, thu được",data/images/realize.png,verb,To realize is to suddenly understand.
-respond,Phản ứng lại,data/images/respond.png,verb,To respond is to give an answer to what someone else said.
-risk,"Sự liều, sự mạo hiểm",data/images/risk.png,noun,A risk is a chance of something bad happening.
-wonder,"Vật kỳ diệu, kỳ quan, vật phi thường",data/images/wonder.png,verb,To wonder is to ask yourself questions or have a need to know.
-yet,"Còn, hãy còn, còn nữa",data/images/yet.png,adv,Yet is used to say something has not happened up to now.
-academy,Học viện,data/images/academy.png,noun,An academy is a special type of school.
-ancient,"Xưa, cổ",data/images/ancient.png,adj,"If something is ancient, it is very old."
-board,Tấm ván,data/images/board.png,noun,A board is a flat piece of wood.
-century,"Trăm năm, thế kỷ",data/images/century.png,noun,A century is one hundred years.
-clue,Đầu mối,data/images/clue.png,noun,A clue is a fact or object that helps solve a mystery or crime.
-concert,"Sự phối hợp, sự hoà hợp",data/images/concert.png,noun,A concert is an event where you listen to people play music.
-county,"Hạt, tỉnh (đơn vị hành chính lớn nhất của Anh)",data/images/county.png,noun,A county is the largest political division of a state in the US.
-dictionary,Từ điển,data/images/dictionary.png,noun,A dictionary is a book that tells you what words mean.
-exist,"Tồn tại, sống",data/images/exist.png,verb,To exist is to be real.
-flat,"Căn phòng, căn buồng, căn hộ",data/images/flat.png,adj,Flat describes something that is level and smooth with no curved parts.
-gentleman,Người hào hoa phong nhã,data/images/gentleman.png,noun,A gentleman is a nice man.
-hidden,Ẩn,data/images/hidden.png,adj,Hidden means to be not easily noticed or too hard to find.
-maybe,"Có thể, có lẽ",data/images/maybe.png,adv,Maybe is used to show that something is possible or may be true.
-officer,Sĩ quan,data/images/officer.png,noun,An officer is a leader in the army.
-original,Nguyên bản,data/images/original.png,adj,"If something is original, it is the first one of that thing."
-pound,Đồng bảng Anh,data/images/pound.png,verb,To pound something is to hit it many times with a lot of force.
-process,"Quá trình, sự tiến triển",data/images/process.png,noun,A process is the steps to take to do something.
-publish,Công bố,data/images/publish.png,verb,To publish a book is to get it printed and ready to sell.
-theater,"Rạp hát, nhà hát",data/images/theater.png,noun,"A theater is a building where you watch plays, shows, and movies."
-wealth,"Sự giàu có, sự giàu sang",data/images/wealth.png,noun,Wealth is a large amount of money.
-appreciate,Đánh giá,data/images/appreciate.png,verb,To appreciate something is to understand its good qualities.
-available,"Sẵn có để dùng, sẵn sàng để dùng, có thể dùng được",data/images/available.png,adj,"If something is available, it means you can get it."
-beat,Sự đập,data/images/beat.png,verb,To beat someone means to do better than they do.
-bright,Những loại người vô thần hay không mê tín,data/images/bright.png,adj,"If something is bright, it shows a lot of light."
-celebrate,"Kỷ niệm, làm lễ kỷ niệm",data/images/celebrate.png,verb,To celebrate is to do something to show that an event is special.
-determine,"Định, xác định, định rõ",data/images/determine.png,verb,To determine means to choose or make a decision.
-disappear,"Biến đi, biến mất",data/images/disappear.png,verb,To disappear means to go away or not be seen.
-else,"Khác, nữa",data/images/else.png,adj,"If you talk about something else, you talk about something different."
-fair,"Hội chợ, chợ phiên",data/images/fair.png,adj,Fair describes treating someone in a way that is reasonable or right.
-flow,Sự chảy,data/images/flow.png,verb,To flow is to move easily and continuously in one direction.
-forward,Tiền đạo (bóng đá),data/images/forward.png,adv,"If you move forward, you move in the direction in front of you."
-hill,Đồi,data/images/hill.png,noun,A hill is a round area of land. It is higher than the land around it.
-level,"Ống bọt nước, ống bọt thuỷ",data/images/level.png,noun,A level is a point on a scale that measures something.
-lone,Hiu quạnh,data/images/lone.png,adj,"If someone or something is lone, they are the only one of that kind."
-puddle,"Việc rắc rối, việc rối beng",data/images/puddle.png,noun,A puddle is a pool of liquid on the ground.
-response,Sự trả lời,data/images/response.png,noun,A response is the answer to a question.
-season,"Thời cơ, lúc mùa, vụ, thời gian hoạt động mạnh",data/images/season.png,noun,"A season is a time of the year: spring, summer, fall or winter."
-solution,Sự hoà tan,data/images/solution.png,noun,A solution is a way to solve a problem.
-waste,Sa mạc,data/images/waste.png,verb,To waste means to carelessly use something all up.
-whether,"Có... không, có... chăng, không biết có... không",data/images/whether.png,noun,You use whether when you must choose between two things.
-argue,"Chứng tỏ, chỉ rõ",data/images/argue.png,verb,To argue is to angrily speak to someone because you do not agree.
-communicate,Truyền,data/images/communicate.png,verb,"To communicate is to give information by talking, writing, etc."
-crowd,Đám đông,data/images/crowd.png,noun,A crowd is a large group of people.
-depend,"Phụ thuộc, tuỳ thuộc, tuỳ thuộc",data/images/depend.png,verb,To depend on someone or something is to need them.
-dish,Vật hình đĩa,data/images/dish.png,noun,A dish is a plate.
-empty,"Vỏ không (thùng không chai không, túi không... )",data/images/empty.png,adj,"If something is empty, it does not have anything in it."
-exact,"Chính xác, đúng, đúng đắn",data/images/exact.png,adj,"If something is exact, it is just the right amount."
-fresh,"Lúc tươi mát, lúc mát mẻ",data/images/fresh.png,adj,"If something is fresh, it is new."
-gather,"Tập hợp, tụ họp lại",data/images/gather.png,verb,To gather is to collect several things usually from different places.
-indicate,"Chỉ, cho biết, ra dấu",data/images/indicate.png,verb,"To indicate means to show, point or make something clear."
-item,Vật phẩm,data/images/item.png,noun,An item is a thing that you buy or sell.
-offer,Đề nghị,data/images/offer.png,verb,To offer is to present someone with something.
-price,"Giá cả, cái phải trả để đổi lại một thứ gì đó",data/images/price.png,noun,The price of something is how much it costs.
-product,"Sản vật, sản phẩm, vật phẩm",data/images/product.png,noun,A product is something that is made.
-property,"Quyền sở hữu, tài sản, của cải, vật sở hữu",data/images/property.png,noun,Property is something that someone owns.
-purchase,"Sự mua, sự tậu được",data/images/purchase.png,verb,To purchase something is to buy it.
-recommend,"Khuyên, dặn bảo",data/images/recommend.png,verb,To recommend something is to say that someone should do it.
-select,"Được lựa chọn, có chọn lọc",data/images/select.png,verb,To select something is to choose it.
-tool,"Dụng cụ, đồ dùng",data/images/tool.png,noun,A tool is something that helps you do a task.
-treat,"Sự đãi, sự thết đãi",data/images/treat.png,verb,To treat is to act in a certain way toward someone.
-alive,"Sống, còn sống, đang sống",data/images/alive.png,adj,"If someone or something is alive, they are not dead."
-bone,Xương,data/images/bone.png,noun,A bone is a hard part of the body.
-bother,"Điều bực mình, điều khó chịu, điều buồn bực, điều phiền muộn",data/images/bother.png,verb,To bother is to make the effort to do something.
-captain,"Người cầm đầu, người chỉ huy, thủ lĩnh",data/images/captain.png,noun,A captain is the person who leads a ship or airplane.
-conclusion,"sự kết thúc, sự chấm dứt",data/images/conclusion.png,noun,The conclusion of something is the final part of it.
-doubt,"Sự nghi ngờ, sự ngờ vực",data/images/doubt.png,noun,Doubt is a feeling of not being sure.
-explore,"Thăm dò, thám hiểm",data/images/explore.png,verb,To explore is to look for new places.
-foreign,Xa lạ,data/images/foreign.png,adj,"If something is foreign, it is from a different country."
-glad,"Vui lòng, sung sướng, vui mừng, vui vẻ, hân hoan",data/images/glad.png,adj,"If you are glad, you are happy."
-however,"Dù đến đâu, dù cách nào, dù cách gì",data/images/however.png,adv,However means despite or not being influenced by something.
-injustice,Sự bất công,data/images/injustice.png,noun,Injustice is a lack of fairness or justice.
-international,Vận động viên trình độ quốc tế,data/images/international.png,adj,"If something is international, it involves more than one country."
-lawyer,Luật sư,data/images/lawyer.png,noun,A lawyer works with the law and represents people in court.
-mention,"Sự kể ra, sự nói đến, sự đề cập",data/images/mention.png,verb,To mention something is to talk about it.
-policy,"Hợp đồng, khế ước",data/images/policy.png,noun,A policy is a rule.
-social,"Buổi họp mặt (liên hoan, giải trí)",data/images/social.png,adj,"If something is social, it is about many people in a community."
-speech,"Khả năng nói, năng lực nói",data/images/speech.png,noun,A speech is something said to a group of people.
-staff,"Gậy, ba toong",data/images/staff.png,noun,A staff is a group of people working together in a company.
-toward,"Dễ bảo, dễ dạy, ngoan",data/images/toward.png,noun,"If you go toward something, you go closer to it."
-wood,Gỗ,data/images/wood.png,noun,Wood is the thing that trees are made of.
-achieve,"Đạt được, giành được",data/images/achieve.png,verb,To achieve something is to successfully do it after trying hard.
-advise,"Khuyên, khuyên bảo, răn bảo",data/images/advise.png,verb,To advise someone is to tell them what to do.
-already,"Đã, rồi",data/images/already.png,adv,"If something happens already, it happens before a certain time."
-basic,"Cơ bản, cơ sở",data/images/basic.png,adj,"If something is basic, it is very simple or easy."
-bit,"Một chút, một tí",data/images/bit.png,noun,A bit is a small amount of something.
-consider,"Cân nhắc, xem xét, suy xét, suy nghĩ",data/images/consider.png,verb,To consider something means to think about it.
-destroy,"Phá, phá hoại, phá huỷ, tàn phá, tiêu diệt",data/images/destroy.png,verb,To destroy means to damage something so badly that it cannot be used.
-entertain,"Tiếp đãi, chiêu đãi",data/images/entertain.png,verb,To entertain someone is to do something that they enjoy.
-extra,"Cái phụ, cái thêm",data/images/extra.png,adj,"If something is extra, it is more than what is needed."
-goal,Khung thành gồm,data/images/goal.png,noun,A goal is something you work toward.
-lie,"Sự nói dối, sự nói láo, sự nói điêu, sự dối trá",data/images/lie.png,verb,To lie is to say or write something untrue to deceive someone.
-meat,Thịt,data/images/meat.png,noun,Meat is food made of animals.
-opinion,"Ý kiến, quan điểm",data/images/opinion.png,noun,An opinion is a thought about a person or a thing.
-real,Thực tế,data/images/real.png,adj,"If something is real, it actually exists."
-reflect,"Phản chiếu, phản xạ, dội lại",data/images/reflect.png,verb,"To reflect is when a surface sends back light, heat, sound or an image."
-regard,Cái nhìn,data/images/regard.png,verb,To regard someone or something is to think of them in a certain way.
-serve,Cú giao bóng,data/images/serve.png,verb,To serve someone is to give them food or drinks.
-vegetable,Rau,data/images/vegetable.png,noun,A vegetable is a plant used as food.
-war,Chiến tranh,data/images/war.png,noun,A war is a big fight between two groups of people.
-worth,Giá,data/images/worth.png,adj,"If something is worth an amount of money, it costs that amount."
-appear,"Hình như, có vẻ",data/images/appear.png,verb,To appear is to seem.
-base,"Cơ sở, nền, nền tảng, nền móng",data/images/base.png,noun,The base is the bottom of something.
-brain,"Óc, não",data/images/brain.png,noun,The brain is the organ in your head that lets you think.
-career,"Nghề, nghề nghiệp",data/images/career.png,noun,A career is a job that you do for a large part of your life.
-clerk,Người thư ký,data/images/clerk.png,noun,A clerk is a type of worker. Clerks in a store help customers.
-effort,"Công sức, sự cố gắng, sự ráng sức",data/images/effort.png,noun,Effort is hard work or an attempt to do something.
-enter,Đi vào,data/images/enter.png,verb,To enter a place is to go into it.
-excellent,"Hơn hẳn, trội hơn",data/images/excellent.png,adj,"When something is excellent, it is very good."
-hero,Người anh hùng,data/images/hero.png,noun,A hero is a brave person who does things to help others.
-hurry,"Sự vội vàng, sự hấp tấp, sự hối hả, sự gấp rút",data/images/hurry.png,verb,To hurry is to do something quickly.
-inform,Báo tin cho,data/images/inform.png,verb,To inform someone is to tell them about something.
-later,Về sau,data/images/later.png,adv,"Later means after the present, expected, or usual time."
-leave,Sự cho phép,data/images/leave.png,verb,To leave means to go away from someone or something.
-locate,"Xác định đúng vị trí, xác định đúng chỗ",data/images/locate.png,verb,To locate something is to find it.
-nurse,Cá nhám,data/images/nurse.png,noun,A nurse is a person who helps sick people in the hospital.
-operation,Sự hoạt động,data/images/operation.png,noun,An operation is when a doctor replaces or removes something in the body.
-pain,Sự đau đẻ,data/images/pain.png,noun,Pain is the feeling that you have when you are hurt.
-refuse,"Đồ thừa, đồ thải, đồ bỏ đi",data/images/refuse.png,verb,To refuse something is to say “no” to it.
-though,"Dù, dù cho, mặc dù, dẫu cho",data/images/though.png,noun,Though is used when the second idea makes the first seem surprising.
-various,Khác nhau,data/images/various.png,adj,"If something is various, there are many types of it."
-actual,"Thật sự, thật, thực tế, có thật",data/images/actual.png,adj,Actual means that something is real or true.
-amaze,(như) amazement,data/images/amaze.png,verb,To amaze someone is to surprise them very much.
-charge,"Tiền phải trả, giá tiền, tiền công, tiền thù lao",data/images/charge.png,noun,A charge is the price to pay for something.
-comfort,"Sự an ủi, sự khuyên giải",data/images/comfort.png,verb,To comfort someone means to make them feel better.
-contact,"Sự chạm, sự tiếp xúc",data/images/contact.png,verb,To contact someone is to speak or write to them.
-customer,Khách hàng,data/images/customer.png,noun,A customer is a person who buys something at a store.
-deliver,"Cứu, cứu khỏi, giải thoát",data/images/deliver.png,verb,To deliver something is to take it from one place to another.
-earn,Kiếm được (tiền... ),data/images/earn.png,verb,To earn means to get money for the work you do.
-gate,Cổng,data/images/gate.png,noun,A gate is a type of door. Gates are usually made of metal or wood.
-include,"Bao gồm, gồm có",data/images/include.png,verb,To include something means to have it as part of a group.
-manage,"Quản lý, trông nom",data/images/manage.png,verb,To manage something means to control or be in charge of it.
-mystery,"Điều huyền bí, điều thần bí",data/images/mystery.png,noun,A mystery is something that is difficult to understand or explain.
-occur,"Xảy ra, xảy đến",data/images/occur.png,verb,To occur means to happen.
-opposite,"Điều trái lại, điều ngược lại",data/images/opposite.png,noun,"If A is the opposite of B, A is completely different from B."
-plate,Đòn ngang,data/images/plate.png,noun,A plate is a flat round thing that you put food on.
-receive,"Nhận, lĩnh, thu",data/images/receive.png,verb,To receive something is to get it.
-reward,"Sự thưởng, sự thưởng công",data/images/reward.png,noun,A reward is something given in exchange for good behavior or work.
-set,Bộ,data/images/set.png,verb,To set something is to put it somewhere.
-steal,"Sự ăn cắp, sự ăn trộm",data/images/steal.png,verb,To steal is to take something that is not yours.
-thief,"Kẻ trộm, kẻ cắp",data/images/thief.png,noun,A thief is someone who quietly takes things that do not belong to them.
-advance,"Sự tiến lên, sự tiến tới, sự tiến bộ",data/images/advance.png,verb,To advance is to go forward.
-athlete,Vận động viên,data/images/athlete.png,noun,An athlete is a person who plays sports.
-average,"Số trung bình, mức trung bình",data/images/average.png,adj,"If something is average, it is at a normal level."
-behavior,"Cách xử lý, chế độ",data/images/behavior.png,noun,Your behavior is the way you act.
-behind,Mông đít,data/images/behind.png,noun,Behind means to be at the back of something.
-course,"Tiến trình, dòng",data/images/course.png,noun,A course is a class in school.
-lower,"Thấp hơn, ở dưới, bậc thấp",data/images/lower.png,verb,To lower something is to make it go down.
-match,Diêm,data/images/match.png,verb,To match is to be the same or similar.
-member,"Chân, tay, chi",data/images/member.png,noun,A member is a person who is part of a group.
-mental,"Người mắc bệnh tâm thần, người điên",data/images/mental.png,adj,"If something is mental, it has to do with your mind."
-passenger,Hành khách (đi tàu xe... ),data/images/passenger.png,noun,"A passenger is a person who rides in a car, train, or airplane."
-personality,"Nhân cách, tính cách",data/images/personality.png,noun,Your personality is what you are like and how you behave.
-poem,Bài thơ,data/images/poem.png,noun,A poem is a short kind of writing.
-pole,Sào,data/images/pole.png,noun,A pole is a long thin stick made of wood or metal that supports things.
-remove,Sự lên lớp,data/images/remove.png,verb,To remove something is to take it away.
-safety,"Sự an toàn, sự chắc chắn",data/images/safety.png,noun,Safety means to be the condition of being safe and free from danger.
-shoot,Cành non,data/images/shoot.png,verb,To shoot is to fire something like a bullet at someone or something.
-sound,"Âm, âm thanh, tiếng, tiếng động",data/images/sound.png,verb,To sound means to make a noise.
-swim,Sự bơi lội,data/images/swim.png,verb,To swim is to move through water.
-web,Vi dệt,data/images/web.png,noun,
-block,Vật chương ngại,data/images/block.png,noun,"A block is a solid piece of wood, stone or ice."
-cheer,"Sự vui vẻ, sự khoái trá",data/images/cheer.png,verb,To cheer is to give a loud shout of approval or encouragement.
-complex,"Mớ phức tạp, phức hệ",data/images/complex.png,adj,"If something is complex, it has many small parts. It is hard to understand."
-critic,Người chỉ trích,data/images/critic.png,noun,"A critic is someone who give their opinions about movies, books, plays."
-event,"Sự việc, sự kiện",data/images/event.png,noun,"An event is something that happens, especially something important."
-exercise,"Thể dục, sự rèn luyện thân thể",data/images/exercise.png,verb,To exercise is to run or play sports so that you can be healthy.
-fit,"Sự ngất đi, sự thỉu đi",data/images/fit.png,verb,"If something fits, it is small enough or the right size to go there."
-friendship,Tình bạn,data/images/friendship.png,noun,Friendship is the relationship between people who are friends.
-guide,"Sách chỉ dẫn, sách chỉ nam",data/images/guide.png,noun,A guide is someone who shows you where to go.
-lack,Sự thiếu,data/images/lack.png,noun,"If there is a lack of something, there is not enough of it."
-passage,"Sự đi qua, sự trôi qua",data/images/passage.png,noun,A passage is a long area with walls that goes from one place to another.
-perform,Đóng một vai,data/images/perform.png,verb,To perform is to do something in front of people who watch.
-pressure,"Sự đè nặng, sự ép buộc, sự thúc bách",data/images/pressure.png,noun,Pressure is what you apply to make someone do something.
-probable,Người ứng cử có nhiều khả năng trúng cử,data/images/probable.png,adj,"If something is probable, it is likely to happen."
-public,"Công chúng, quần chúng",data/images/public.png,adj,"If something is public, it is meant for everyone to use."
-strike,"Cuộc đình công, cuộc bãi công",data/images/strike.png,verb,To strike someone or something is to hit them.
-support,Sự ủng hộ,data/images/support.png,verb,To support something is to like it and help it be successful.
-task,"Nhiệm vụ, nghĩa vụ, phận sự",data/images/task.png,noun,A task is work that someone has to do.
-term,"Hạn, giới hạn, định hạn",data/images/term.png,noun,A term is a word for something.
-unite,"Nối, hợp làm một, hợp nhất, kết lại",data/images/unite.png,verb,To unite is to get together to do something.
-associate,"Bạn, bạn đồng liêu, người cùng cộng tác",data/images/associate.png,verb,To associate means to connect something with a person or thing.
-environment,"Môi trường, hoàn cảnh, những vật xung quanh",data/images/environment.png,noun,The environment is the place where people work or live.
-factory,"Nhà máy, xí nghiệp, xưởng",data/images/factory.png,noun,A factory is a building where things are made or put together.
-feature,"Nét đặc biệt, điểm đặc trưng, đặc điểm",data/images/feature.png,noun,A feature is an important part of something.
-instance,Trường hợp cá biệt,data/images/instance.png,noun,An instance is an example of something.
-involve,"Gồm, bao hàm",data/images/involve.png,verb,To involve means to be actively taking part in something.
-medicine,"y học, y khoa",data/images/medicine.png,noun,Medicine is something you take to feel better or treat an illness.
-mix,"Trộn, trộn lẫn, pha lẫn, hoà lẫn",data/images/mix.png,noun,A mix is different things put together.
-organize,"Tổ chức, cấu tạo, thiết lập",data/images/organize.png,verb,To organize is to plan or get ready for an event.
-period,"Kỷ, kỳ, thời kỳ, giai đoạn, thời gian",data/images/period.png,noun,A period is an amount of time when something happens.
-populate,Đưa dân đến,data/images/populate.png,verb,"If people populate an area, they live there."
-produce,Sản lượng,data/images/produce.png,verb,To produce something is to make or grow it.
-range,"Dãy, hàng",data/images/range.png,noun,A range is a number or a set of similar things.
-recognize,"Công nhận, thừa nhận, chấp nhận",data/images/recognize.png,verb,To recognize something is to know it because you have seen it before.
-regular,Quân chính quy,data/images/regular.png,adj,"If something is regular, it happens often and in equal amounts of time."
-sign,"Dấu, dấu hiệu, ký hiệu",data/images/sign.png,noun,"A sign is a notice giving information, directions, a warning, etc."
-tip,Tiền boa,data/images/tip.png,noun,A tip is a pointed end of something.
-tradition,Truyền thuyết,data/images/tradition.png,noun,A tradition is something people have been doing for a long time.
-trash,Cành cây tỉa bớt,data/images/trash.png,noun,Trash is waste material or unwanted or worthless things.
-wide,Vũ trụ bao la,data/images/wide.png,adj,"If something is wide, it is large from side to side."
-advice,"Lời khuyên, lời chỉ bảo",data/images/advice.png,noun,Advice is an opinion about what to do.
-along,"Theo chiều dài, suốt theo",data/images/along.png,noun,"Along means to move from one part of a road, river, etc. to another."
-attention,Sự chú ý,data/images/attention.png,noun,"Attention is the notice, thought, or consideration of someone."
-attract,Hút,data/images/attract.png,verb,To attract means to make a person or thing come closer or be interested.
-climb,Sự leo trèo,data/images/climb.png,verb,To climb means to use your hands and feet to go up on something.
-drop,"Hớp nhỏ rượu mạnh, ly nhỏ rượu mạnh, chút xíu rượu mạnh",data/images/drop.png,verb,To drop is to fall or allow something to fall.
-final,Số nhiều) cuộc đấu chung kết,data/images/final.png,adj,"If something is final, it is the last part."
-further,"Xa hơn nữa, bên kia",data/images/further.png,adj,Further is used to say something is from a distance or time.
-imply,Ý nói,data/images/imply.png,verb,To imply something is to suggest it without saying it.
-maintain,"Giữ, duy trì, bảo vệ, bảo quản",data/images/maintain.png,verb,To maintain means to make something stay the same.
-neither,Không,data/images/neither.png,adv,You use neither to connect two negative statements.
-otherwise,"Khác, cách khác",data/images/otherwise.png,adv,Otherwise means different or in another way.
-physical,Vật chất,data/images/physical.png,adj,"If something is physical, it is related to your body and not your mind."
-prove,"Chứng tỏ, chứng minh",data/images/prove.png,verb,To prove something is to show that it is true.
-react,"Tác động trở lại, ảnh hưởng trở lại, phản ứng lại",data/images/react.png,verb,To react is to act in a certain way because of something that happened.
-ride,Đường xe ngựa đi qua rừng,data/images/ride.png,verb,"To ride something is to travel on it. You can ride an animal, a bike, etc."
-situated,Quá khứ và phân từ quá khứ của situate,data/images/situated.png,adj,"If something is situated somewhere, it is in that place."
-society,Xã hội,data/images/society.png,noun,Society is people and the way that they live.
-standard,"Tiêu chuẩn, chuẩn, mẫu",data/images/standard.png,noun,A standard is what people consider normal or good.
-suggest,"Gợi, làm nảy ra trong trí",data/images/suggest.png,verb,To suggest something means to give an idea or plan about it.
-actually,"thực sự, thật ra, quả thật, đúng, quả là",data/images/actually.png,adv,Actually means in fact or really.
-bite,"Sự cắn, sự ngoạm",data/images/bite.png,noun,Bite is the act of using your teeth to cut and tear into something.
-coast,Bờ biển,data/images/coast.png,noun,The coast is the land by an ocean.
-deal,"Gỗ tùng, gỗ thông",data/images/deal.png,noun,A deal is an agreement that you have with another person.
-desert,"Công lao, giá trị",data/images/desert.png,noun,The desert is an area of land without many plants or water.
-earthquake,Sự động đất,data/images/earthquake.png,noun,An earthquake is a shaking movement of the ground.
-effective,Lính chiến đấu,data/images/effective.png,adj,"If something is effective, it works well."
-examine,"Khám xét, xem xét, thẩm tra, khảo sát, nghiên cứu",data/images/examine.png,verb,To examine something is to look at it carefully.
-false,"Sai, nhầm",data/images/false.png,adj,"If something is false, it is not correct."
-gift,"Sự ban cho, sự cho, sự tặng",data/images/gift.png,noun,A gift is something you give someone.
-hunger,"Sự đói, tình trạng đói",data/images/hunger.png,noun,Hunger is the feeling that you get when you need to eat.
-imagine,"Tưởng tượng, hình dung",data/images/imagine.png,verb,To imagine something is to think of it in your mind.
-journey,Cuộc hành trình (thường là bằng đường bộ),data/images/journey.png,noun,A journey is a long trip.
-puzzle,Trò chơi đố,data/images/puzzle.png,noun,A puzzle is something that is hard to understand.
-quite,"Hoàn toàn, hầu hết, đúng là",data/images/quite.png,adv,Quite is used to say that something is complete or very much.
-rather,"Đúng hơn, Hơn là",data/images/rather.png,adv,Rather is used when you want to do one thing but not the other.
-specific,Chi tiết,data/images/specific.png,adj,"If something is specific, it is precise or exact."
-tour,"Cuộc đi, cuộc đi du lịch",data/images/tour.png,noun,A tour is a short trip in which you see many sights.
-trip,"Cuộc đi chơi, cuộc dạo chơi, cuộc du ngoạn",data/images/trip.png,noun,A trip is a journey to a certain place.
-value,Giá trị,data/images/value.png,noun,"If something has value, it is worth a lot of money."
-band,"Dải, băng, đai, nẹp",data/images/band.png,noun,A band is a group of people who play music.
-barely,"Công khai, rõ ràng",data/images/barely.png,adv,"Barely means by the smallest amount, almost not."
-boring,"Sự khoan, sự đào",data/images/boring.png,adj,"If something is boring, it is not fun."
-cancel,"Sự xoá bỏ, sự huỷ bỏ, sự bãi bỏ",data/images/cancel.png,verb,To cancel means to decide that an event or a request will not happen.
-driveway,Đường lái xe vào nhà (trong khu vực một toà nhà),data/images/driveway.png,noun,A driveway is a short private road that leads to a person’s home.
-garbage,"Lòng, ruột (thú... )",data/images/garbage.png,noun,"Garbage is waste material like unwanted or spoiled food, bottles, paper, etc."
-instrument,Nhạc khí,data/images/instrument.png,noun,An instrument is something designed to do a certain task like music.
-list,Trạng thái nghiêng,data/images/list.png,noun,A list is a record of information printed with an item on each line.
-magic,"Ma thuật, yêu thuật",data/images/magic.png,noun,Magic is the power to do impossible things.
-message,"tin nhắn, thư tín, điện, thông báo, thông điệp",data/images/message.png,noun,A message is a set of words that you send to someone.
-notice,"Thông tri, yết thị, thông cáo",data/images/notice.png,verb,To notice something is to see it for the first time.
-own,"Của chính mình, của riêng mình",data/images/own.png,verb,To own something means to have it. That thing belongs to you.
-predict,Nói trước,data/images/predict.png,verb,To predict something is to say that it will happen.
-professor,"Giáo đồ, tín đồ",data/images/professor.png,noun,A professor is a person who teaches in college.
-rush,Cây bấc,data/images/rush.png,verb,To rush is to go somewhere or do something very quickly.
-schedule,"Bản danh mục, bảng liệt kê",data/images/schedule.png,noun,A schedule is a plan that tells you when to do things.
-share,"Lưỡi cày, lưỡi máy gieo, lưỡi máy cày",data/images/share.png,verb,To share something is to give some of it to another person.
-stage,"Bệ, dài",data/images/stage.png,noun,A stage is a place where actors or musicians act or sing.
-storm,"Dông tố, cơn bão",data/images/storm.png,noun,A storm is very bad weather. There is a lot of rain or snow.
-within,"Phía trong, bên trong",data/images/within.png,noun,You use within to say that something is inside another thing.
-advertise,"Báo cho biết, báo cho ai biết trước",data/images/advertise.png,verb,"To advertise is to tell people about something on TV, radio, etc."
-assign,"Người được quyền thừa hưởng (tài sản, quyền lợi)",data/images/assign.png,verb,To assign something to someone is to tell them to do it.
-audience,"Những người nghe, thính giả",data/images/audience.png,noun,An audience is a group of people who watch something together.
-breakfast,"Bữa ăn sáng, bữa điểm tâm",data/images/breakfast.png,noun,Breakfast is the first meal of the day.
-competition,Sự cạnh tranh,data/images/competition.png,noun,A competition is a contest to see who is the best at something.
-cool,Khí mát,data/images/cool.png,adj,"If the weather is cool, it is a little bit cold."
-gain,"Lợi, lời",data/images/gain.png,verb,"If you gain something, you get more of it."
-importance,"Sự quan trọng, tầm quan trọng",data/images/importance.png,noun,Importance means the quality or condition of being needed or valued.
-knowledge,Sự biết,data/images/knowledge.png,noun,Knowledge is information that you have about something.
-major,Chuyên ngành chính,data/images/major.png,adj,"If something is major, it is big or important."
-mean,"Khoảng giữa, trung độ, trung gian, trung dung",data/images/mean.png,adj,Mean describes someone who is unkind or cruel.
-prefer,"thích hơn, ưa hơn",data/images/prefer.png,verb,"If you prefer something, you want it more than something else."
-president,Tổng thống,data/images/president.png,noun,A president is the leader of a country.
-progress,"Sự tiến tới, sự tiến bộ",data/images/progress.png,noun,Progress is the act of getting closer to doing or finishing something.
-respect,"Sự tôn trọng, sự kính trọng",data/images/respect.png,noun,Respect is a good opinion of someone because they are good.
-rich,"Giàu, giàu có",data/images/rich.png,adj,"Ifyou are rich, you have a lot of money."
-skill,"Sự khéo léo, sự khéo tay, sự tinh xảo",data/images/skill.png,noun,A skill is the knowledge and ability that allows you to do something well.
-somehow,"Vì lý do này khác, không biết làm sao",data/images/somehow.png,adv,Somehow means in a way or by some means which is not known.
-strength,"Sức mạnh, sức lực, sức khoẻ",data/images/strength.png,noun,Strength is the physical power that you have.
-vote,Sự bỏ phiếu,data/images/vote.png,verb,To vote is to officially choose between two or more things.
-above,The above cái ở trên,data/images/above.png,noun,"If something is above, it is at a higher level than something else."
-ahead,"Trước, về phía trước, ở thẳng phía trước",data/images/ahead.png,adv,"If something is ahead of something else, it is in front of it."
-amount,"Số lượng, số nhiều",data/images/amount.png,noun,An amount is how much there is of something.
-belief,"lòng tin, đức tin",data/images/belief.png,noun,A belief is a strong feeling that something is correct or true.
-center,(như) centre,data/images/center.png,noun,The center of something is the middle of it.
-common,đất công,data/images/common.png,adj,"If something is common, it happens often or there is much of it."
-cost,Giá,data/images/cost.png,verb,To cost is to require expenditure or payment.
-demonstrate,"Chứng minh, giải thích",data/images/demonstrate.png,verb,To demonstrate something is to show how it is done.
-different,"Khác, khác biệt, khác nhau",data/images/different.png,adj,Different describes someone or something that is not the same as others.
-evidence,Tính hiển nhiên,data/images/evidence.png,noun,Evidence is a fact or thing that you use to prove something.
-honesty,Tính lương thiện,data/images/honesty.png,noun,Honesty means the quality of being truthful or honest.
-idiom,Thành ngữ,data/images/idiom.png,noun,An idiom is a phrase with a meaning different from its words.
-independent,Người không phụ thuộc,data/images/independent.png,adj,"If something is independent, it is not controlled by something else."
-inside,"Mặt trong, phía trong, phần trong, bên trong",data/images/inside.png,noun,"Inside means the inner part, space or side of something."
-master,"Chủ, chủ nhân",data/images/master.png,noun,A master is a person who is very good at something.
-memory,"Sự nhớ, trí nhớ, ký ức",data/images/memory.png,noun,A memory is something you remember.
-proper,"Đúng, thích đáng, thích hợp",data/images/proper.png,adj,"If something is proper, it is right."
-scan,Đúng nhịp điệu,data/images/scan.png,verb,To scan something is to look at it very carefully.
-section,Sự cắt,data/images/section.png,noun,A section is a part of something larger.
-surface,"Mặt, mặt ngoài bề mặt",data/images/surface.png,noun,The surface of something is the top part or outside of it.
+asleep,đang ngủ,data/images/asleep.png,adj,"When a person is asleep, they are not awake."
+berry,quả mọng,data/images/berry.png,noun,A berry is a small round fruit that grows on certain plants and trees.
+collect,thu thập,data/images/collect.png,verb,To collect things is to group them together all in one place.
+compete,cạnh tranh,data/images/compete.png,verb,To compete is to try to be better than someone.
+conversation,cuộc trò chuyện,data/images/conversation.png,noun,A conversation is a talk between people.
+creature,sinh vật,data/images/creature.png,noun,A creature is any living thing.
+decision,quyết định,data/images/decision.png,noun,A decision is a choice.
+either,hoặc,data/images/either.png,noun,Either is used with “or” to say there are two or more possibilities.
+forest,rừng,data/images/forest.png,noun,A forest is a place with lots of trees and animals.
+ground,mặt đất,data/images/ground.png,noun,The ground is the top part of the Earth that we walk on.
+introduce,giới thiệu,data/images/introduce.png,verb,To introduce someone or something is to say who they are.
+marry,kết hôn,data/images/marry.png,verb,To marry is to legally become husband and wife.
+prepare,chuẩn bị,data/images/prepare.png,verb,To prepare is to get ready for something.
+sail,chèo thuyền,data/images/sail.png,verb,To sail is to move a boat on the water.
+serious,nghiêm trọng,data/images/serious.png,adj,"When something is serious, it is bad or unsafe."
+spend,dành thời gian,data/images/spend.png,verb,To spend is to use time doing something or being somewhere.
+strange,kỳ lạ,data/images/strange.png,adj,"When something is strange, it is not normal."
+truth,sự thật,data/images/truth.png,noun,The truth is a fact or something that is right.
+wake,thức dậy,data/images/wake.png,verb,To wake is to not be sleeping anymore.
+alone,một mình,data/images/alone.png,adj,"If someone is alone, they are not with another person."
+apartment,căn hộ,data/images/apartment.png,noun,An apartment is a set of rooms in a building where people live.
+article,bài báo,data/images/article.png,noun,An article is a story in a newspaper or magazine.
+artist,nghệ sĩ,data/images/artist.png,noun,"An artist is a person who paints, draws, or makes sculptures."
+attitude,thái độ,data/images/attitude.png,noun,Someone’s attitude is the way they feel and think.
+compare,so sánh,data/images/compare.png,verb,To compare means to say how two things are the same and different.
+judge,đánh giá,data/images/judge.png,verb,To judge something is to say if it is good or bad.
+magazine,tạp chí,data/images/magazine.png,noun,"A magazine is a regular publication with news, stories, and articles."
+material,vật liệu,data/images/material.png,noun,A material is what is used to make something.
+meal,bữa ăn,data/images/meal.png,noun,"A meal is a time when food is eaten like breakfast, lunch, or dinner."
+method,phương pháp,data/images/method.png,noun,A method is the way to do something.
+neighbor,hàng xóm,data/images/neighbor.png,noun,A neighbor is a person who lives near you.
+professional,chuyên nghiệp,data/images/professional.png,adj,"If something is professional, it deals with work that uses special skills."
+profit,lợi nhuận,data/images/profit.png,noun,A profit is the extra money you make when you sell something.
+quality,chất lượng,data/images/quality.png,noun,The quality of something is how good it is.
+shape,hình dạng,data/images/shape.png,noun,A shape is a simple form like a square or circle.
+space,không gian,data/images/space.png,noun,A space is an empty area.
+stair,cầu thang,data/images/stair.png,noun,Stairs are the things that are used to go up in a building.
+symbol,biểu tượng,data/images/symbol.png,noun,A symbol is a thing that stands for something else.
+thin,gầy,data/images/thin.png,adj,"If someone or something is thin, they are not fat."
+blood,máu,data/images/blood.png,noun,Blood is the red liquid in your body.
+burn,đốt cháy,data/images/burn.png,verb,To burn something is to set it on fire.
+cell,phòng giam,data/images/cell.png,noun,A cell is a small room where a person is locked in.
+contain,chứa đựng,data/images/contain.png,verb,To contain something is to have it inside.
+correct,đúng,data/images/correct.png,adj,To be correct is to be right.
+crop,mùa màng,data/images/crop.png,noun,A crop is food that a farmer grows.
+demand,đòi hỏi,data/images/demand.png,verb,To demand something is to say strongly that you want it.
+equal,bằng nhau,data/images/equal.png,adj,To be equal is to be the same.
+feed,cho ăn,data/images/feed.png,verb,To feed is to give food.
+hole,lỗ hổng,data/images/hole.png,noun,A hole is an opening in something.
+increase,tăng lên,data/images/increase.png,verb,To increase something is to make it larger or more.
+lord,lãnh chúa,data/images/lord.png,noun,"Long ago, a lord was a man in charge of a town."
+owe,nợ,data/images/owe.png,verb,To owe is to have to pay or give back something received from another.
+position,vị trí,data/images/position.png,noun,A position is the way something is placed.
+raise,nâng lên,data/images/raise.png,verb,To raise something is to lift it up.
+responsible,có trách nhiệm,data/images/responsible.png,adj,"If a person is responsible, they do the right things."
+sight,cảnh đáng xem,data/images/sight.png,noun,A sight is something interesting to see.
+spot,địa điểm,data/images/spot.png,noun,A spot is a place where something happens.
+structure,tòa nhà,data/images/structure.png,noun,A structure is a building.
+whole,toàn bộ,data/images/whole.png,adj,Whole means all of something.
+coach,huấn luyện viên,data/images/coach.png,noun,A coach is a person who teaches sports.
+control,điều khiển,data/images/control.png,verb,To control something is to make it do what you want.
+description,mô tả,data/images/description.png,noun,A description of someone or something says what they are like.
+direct,thẳng,data/images/direct.png,adj,"If something is direct, it goes straight between two places."
+exam,bài kiểm tra,data/images/exam.png,noun,An exam is a test.
+example,ví dụ,data/images/example.png,noun,An example of something is a thing that is typical of it.
+limit,giới hạn,data/images/limit.png,noun,A limit is the largest or smallest amount of something that you allow.
+local,địa phương,data/images/local.png,adj,"If something is local, it is nearby."
+magical,kỳ diệu,data/images/magical.png,adj,Magical describes a quality that makes someone or something special.
+mail,thư từ,data/images/mail.png,noun,Mail is letters and other things sent to people.
+novel,tiểu thuyết,data/images/novel.png,noun,A novel is a book that tells a story.
+outline,dàn ý,data/images/outline.png,noun,An outline is the plan for a story or essay.
+poet,nhà thơ,data/images/poet.png,noun,A poet is a person who writes poems.
+print,in,data/images/print.png,verb,To print something is to put it onto paper.
+scene,cảnh,data/images/scene.png,noun,A scene is one part of a book or movie.
+sheet,tờ giấy,data/images/sheet.png,noun,A sheet is a thin flat piece of paper.
+silly,ngớ ngẩn,data/images/silly.png,adj,"If someone or something is silly, they show a lack of thought."
+store,cửa hàng,data/images/store.png,noun,A store is a place where you can buy things.
+suffer,chịu đựng đau,data/images/suffer.png,verb,To suffer is to feel pain.
+technology,công nghệ,data/images/technology.png,noun,Technology is new things made by using science.
+across,sang phía bên kia,data/images/across.png,noun,To go across something is to go to the other side of it.
+breathe,thở,data/images/breathe.png,verb,To breathe means to let air go in and out of your body.
+characteristic,đặc điểm,data/images/characteristic.png,noun,A characteristic is something that shows what a person or a thing is like.
+consume,ăn uống,data/images/consume.png,verb,To consume something means to eat or drink it.
+excite,làm hứng khởi,data/images/excite.png,verb,To excite someone means to make them happy and interested.
+extreme,cực độ,data/images/extreme.png,adj,"If something is extreme, it is in a large amount or degree."
+fear,nỗi sợ hãi,data/images/fear.png,noun,Fear is the feeling of being afraid.
+fortunate,may mắn,data/images/fortunate.png,adj,"If you are fortunate, you are lucky."
+happen,tình cờ xảy ra,data/images/happen.png,verb,"If someone happens to do something, they do it by chance."
+length,chiều dài,data/images/length.png,noun,The length of something is how long it is from one end to the other.
+mistake,lỗi lầm,data/images/mistake.png,noun,A mistake is something you do wrong.
+observe,quan sát,data/images/observe.png,verb,To observe something is to watch it.
+opportunity,cơ hội,data/images/opportunity.png,noun,An opportunity is a chance to do something.
+prize,giải thưởng,data/images/prize.png,noun,A prize is something of value that is given to the winner.
+race,cuộc đua,data/images/race.png,noun,A race is a contest to see who is the fastest.
+realize,nhận ra,data/images/realize.png,verb,To realize is to suddenly understand.
+respond,trả lời,data/images/respond.png,verb,To respond is to give an answer to what someone else said.
+risk,rủi ro,data/images/risk.png,noun,A risk is a chance of something bad happening.
+wonder,tự hỏi,data/images/wonder.png,verb,To wonder is to ask yourself questions or have a need to know.
+yet,chưa,data/images/yet.png,adv,Yet is used to say something has not happened up to now.
+academy,học viện,data/images/academy.png,noun,An academy is a special type of school.
+ancient,rất cổ xưa,data/images/ancient.png,adj,"If something is ancient, it is very old."
+board,tấm ván,data/images/board.png,noun,A board is a flat piece of wood.
+century,thế kỷ,data/images/century.png,noun,A century is one hundred years.
+clue,manh mối,data/images/clue.png,noun,A clue is a fact or object that helps solve a mystery or crime.
+concert,buổi hòa nhạc,data/images/concert.png,noun,A concert is an event where you listen to people play music.
+county,quận hạt,data/images/county.png,noun,A county is the largest political division of a state in the US.
+dictionary,từ điển,data/images/dictionary.png,noun,A dictionary is a book that tells you what words mean.
+exist,tồn tại,data/images/exist.png,verb,To exist is to be real.
+flat,bằng phẳng,data/images/flat.png,adj,Flat describes something that is level and smooth with no curved parts.
+gentleman,quý ông,data/images/gentleman.png,noun,A gentleman is a nice man.
+hidden,ẩn giấu,data/images/hidden.png,adj,Hidden means to be not easily noticed or too hard to find.
+maybe,có lẽ,data/images/maybe.png,adv,Maybe is used to show that something is possible or may be true.
+officer,sĩ quan,data/images/officer.png,noun,An officer is a leader in the army.
+original,đầu tiên,data/images/original.png,adj,"If something is original, it is the first one of that thing."
+pound,đập mạnh,data/images/pound.png,verb,To pound something is to hit it many times with a lot of force.
+process,quy trình,data/images/process.png,noun,A process is the steps to take to do something.
+publish,xuất bản,data/images/publish.png,verb,To publish a book is to get it printed and ready to sell.
+theater,rạp hát,data/images/theater.png,noun,"A theater is a building where you watch plays, shows, and movies."
+wealth,của cải,data/images/wealth.png,noun,Wealth is a large amount of money.
+appreciate,trân trọng,data/images/appreciate.png,verb,To appreciate something is to understand its good qualities.
+available,có sẵn,data/images/available.png,adj,"If something is available, it means you can get it."
+beat,đánh bại,data/images/beat.png,verb,To beat someone means to do better than they do.
+bright,sáng chói,data/images/bright.png,adj,"If something is bright, it shows a lot of light."
+celebrate,kỷ niệm,data/images/celebrate.png,verb,To celebrate is to do something to show that an event is special.
+determine,quyết định,data/images/determine.png,verb,To determine means to choose or make a decision.
+disappear,biến mất,data/images/disappear.png,verb,To disappear means to go away or not be seen.
+else,khác,data/images/else.png,adj,"If you talk about something else, you talk about something different."
+fair,công bằng,data/images/fair.png,adj,Fair describes treating someone in a way that is reasonable or right.
+flow,chảy,data/images/flow.png,verb,To flow is to move easily and continuously in one direction.
+forward,về phía trước,data/images/forward.png,adv,"If you move forward, you move in the direction in front of you."
+hill,ngọn đồi,data/images/hill.png,noun,A hill is a round area of land. It is higher than the land around it.
+level,mức độ,data/images/level.png,noun,A level is a point on a scale that measures something.
+lone,duy nhất,data/images/lone.png,adj,"If someone or something is lone, they are the only one of that kind."
+puddle,vũng nước,data/images/puddle.png,noun,A puddle is a pool of liquid on the ground.
+response,câu trả lời,data/images/response.png,noun,A response is the answer to a question.
+season,mùa,data/images/season.png,noun,"A season is a time of the year: spring, summer, fall or winter."
+solution,giải pháp,data/images/solution.png,noun,A solution is a way to solve a problem.
+waste,lãng phí,data/images/waste.png,verb,To waste means to carelessly use something all up.
+whether,liệu,data/images/whether.png,noun,You use whether when you must choose between two things.
+argue,tranh cãi,data/images/argue.png,verb,To argue is to angrily speak to someone because you do not agree.
+communicate,giao tiếp,data/images/communicate.png,verb,"To communicate is to give information by talking, writing, etc."
+crowd,đám đông,data/images/crowd.png,noun,A crowd is a large group of people.
+depend,phụ thuộc,data/images/depend.png,verb,To depend on someone or something is to need them.
+dish,cái đĩa,data/images/dish.png,noun,A dish is a plate.
+empty,trống rỗng,data/images/empty.png,adj,"If something is empty, it does not have anything in it."
+exact,chính xác,data/images/exact.png,adj,"If something is exact, it is just the right amount."
+fresh,mới,data/images/fresh.png,adj,"If something is fresh, it is new."
+gather,thu thập,data/images/gather.png,verb,To gather is to collect several things usually from different places.
+indicate,chỉ ra,data/images/indicate.png,verb,"To indicate means to show, point or make something clear."
+item,món hàng,data/images/item.png,noun,An item is a thing that you buy or sell.
+offer,đề nghị,data/images/offer.png,verb,To offer is to present someone with something.
+price,giá cả,data/images/price.png,noun,The price of something is how much it costs.
+product,sản phẩm,data/images/product.png,noun,A product is something that is made.
+property,tài sản,data/images/property.png,noun,Property is something that someone owns.
+purchase,mua,data/images/purchase.png,verb,To purchase something is to buy it.
+recommend,đề xuất,data/images/recommend.png,verb,To recommend something is to say that someone should do it.
+select,lựa chọn,data/images/select.png,verb,To select something is to choose it.
+tool,công cụ,data/images/tool.png,noun,A tool is something that helps you do a task.
+treat,đối xử,data/images/treat.png,verb,To treat is to act in a certain way toward someone.
+alive,còn sống,data/images/alive.png,adj,"If someone or something is alive, they are not dead."
+bone,xương,data/images/bone.png,noun,A bone is a hard part of the body.
+bother,cố gắng làm,data/images/bother.png,verb,To bother is to make the effort to do something.
+captain,thuyền trưởng,data/images/captain.png,noun,A captain is the person who leads a ship or airplane.
+conclusion,kết luận,data/images/conclusion.png,noun,The conclusion of something is the final part of it.
+doubt,sự nghi ngờ,data/images/doubt.png,noun,Doubt is a feeling of not being sure.
+explore,khám phá,data/images/explore.png,verb,To explore is to look for new places.
+foreign,nước ngoài,data/images/foreign.png,adj,"If something is foreign, it is from a different country."
+glad,vui mừng,data/images/glad.png,adj,"If you are glad, you are happy."
+however,tuy nhiên,data/images/however.png,adv,However means despite or not being influenced by something.
+injustice,sự bất công,data/images/injustice.png,noun,Injustice is a lack of fairness or justice.
+international,quốc tế,data/images/international.png,adj,"If something is international, it involves more than one country."
+lawyer,luật sư,data/images/lawyer.png,noun,A lawyer works with the law and represents people in court.
+mention,đề cập,data/images/mention.png,verb,To mention something is to talk about it.
+policy,chính sách,data/images/policy.png,noun,A policy is a rule.
+social,xã hội,data/images/social.png,adj,"If something is social, it is about many people in a community."
+speech,bài phát biểu,data/images/speech.png,noun,A speech is something said to a group of people.
+staff,nhân viên,data/images/staff.png,noun,A staff is a group of people working together in a company.
+toward,về phía,data/images/toward.png,noun,"If you go toward something, you go closer to it."
+wood,gỗ,data/images/wood.png,noun,Wood is the thing that trees are made of.
+achieve,đạt được,data/images/achieve.png,verb,To achieve something is to successfully do it after trying hard.
+advise,khuyên bảo,data/images/advise.png,verb,To advise someone is to tell them what to do.
+already,đã rồi,data/images/already.png,adv,"If something happens already, it happens before a certain time."
+basic,cơ bản,data/images/basic.png,adj,"If something is basic, it is very simple or easy."
+bit,một chút,data/images/bit.png,noun,A bit is a small amount of something.
+consider,cân nhắc,data/images/consider.png,verb,To consider something means to think about it.
+destroy,phá hủy,data/images/destroy.png,verb,To destroy means to damage something so badly that it cannot be used.
+entertain,giải trí cho,data/images/entertain.png,verb,To entertain someone is to do something that they enjoy.
+extra,thêm,data/images/extra.png,adj,"If something is extra, it is more than what is needed."
+goal,mục tiêu,data/images/goal.png,noun,A goal is something you work toward.
+lie,nói dối,data/images/lie.png,verb,To lie is to say or write something untrue to deceive someone.
+meat,thịt,data/images/meat.png,noun,Meat is food made of animals.
+opinion,ý kiến,data/images/opinion.png,noun,An opinion is a thought about a person or a thing.
+real,thực sự,data/images/real.png,adj,"If something is real, it actually exists."
+reflect,phản chiếu,data/images/reflect.png,verb,"To reflect is when a surface sends back light, heat, sound or an image."
+regard,coi là,data/images/regard.png,verb,To regard someone or something is to think of them in a certain way.
+serve,phục vụ,data/images/serve.png,verb,To serve someone is to give them food or drinks.
+vegetable,rau củ,data/images/vegetable.png,noun,A vegetable is a plant used as food.
+war,chiến tranh,data/images/war.png,noun,A war is a big fight between two groups of people.
+worth,có giá trị,data/images/worth.png,adj,"If something is worth an amount of money, it costs that amount."
+appear,có vẻ,data/images/appear.png,verb,To appear is to seem.
+base,đáy,data/images/base.png,noun,The base is the bottom of something.
+brain,não,data/images/brain.png,noun,The brain is the organ in your head that lets you think.
+career,sự nghiệp,data/images/career.png,noun,A career is a job that you do for a large part of your life.
+clerk,nhân viên bán hàng,data/images/clerk.png,noun,A clerk is a type of worker. Clerks in a store help customers.
+effort,nỗ lực,data/images/effort.png,noun,Effort is hard work or an attempt to do something.
+enter,đi vào,data/images/enter.png,verb,To enter a place is to go into it.
+excellent,xuất sắc,data/images/excellent.png,adj,"When something is excellent, it is very good."
+hero,người hùng,data/images/hero.png,noun,A hero is a brave person who does things to help others.
+hurry,vội vàng,data/images/hurry.png,verb,To hurry is to do something quickly.
+inform,thông báo,data/images/inform.png,verb,To inform someone is to tell them about something.
+later,sau này,data/images/later.png,adv,"Later means after the present, expected, or usual time."
+leave,rời đi,data/images/leave.png,verb,To leave means to go away from someone or something.
+locate,tìm ra,data/images/locate.png,verb,To locate something is to find it.
+nurse,y tá,data/images/nurse.png,noun,A nurse is a person who helps sick people in the hospital.
+operation,ca phẫu thuật,data/images/operation.png,noun,An operation is when a doctor replaces or removes something in the body.
+pain,cơn đau,data/images/pain.png,noun,Pain is the feeling that you have when you are hurt.
+refuse,từ chối,data/images/refuse.png,verb,To refuse something is to say “no” to it.
+though,mặc dù,data/images/though.png,noun,Though is used when the second idea makes the first seem surprising.
+various,đa dạng,data/images/various.png,adj,"If something is various, there are many types of it."
+actual,thực sự,data/images/actual.png,adj,Actual means that something is real or true.
+amaze,làm kinh ngạc,data/images/amaze.png,verb,To amaze someone is to surprise them very much.
+charge,giá tiền,data/images/charge.png,noun,A charge is the price to pay for something.
+comfort,an ủi,data/images/comfort.png,verb,To comfort someone means to make them feel better.
+contact,liên lạc,data/images/contact.png,verb,To contact someone is to speak or write to them.
+customer,khách hàng,data/images/customer.png,noun,A customer is a person who buys something at a store.
+deliver,giao hàng,data/images/deliver.png,verb,To deliver something is to take it from one place to another.
+earn,kiếm tiền,data/images/earn.png,verb,To earn means to get money for the work you do.
+gate,cổng,data/images/gate.png,noun,A gate is a type of door. Gates are usually made of metal or wood.
+include,bao gồm,data/images/include.png,verb,To include something means to have it as part of a group.
+manage,quản lý,data/images/manage.png,verb,To manage something means to control or be in charge of it.
+mystery,bí ẩn,data/images/mystery.png,noun,A mystery is something that is difficult to understand or explain.
+occur,xảy ra,data/images/occur.png,verb,To occur means to happen.
+opposite,mặt đối lập,data/images/opposite.png,noun,"If A is the opposite of B, A is completely different from B."
+plate,đĩa,data/images/plate.png,noun,A plate is a flat round thing that you put food on.
+receive,nhận,data/images/receive.png,verb,To receive something is to get it.
+reward,phần thưởng,data/images/reward.png,noun,A reward is something given in exchange for good behavior or work.
+set,đặt,data/images/set.png,verb,To set something is to put it somewhere.
+steal,ăn cắp,data/images/steal.png,verb,To steal is to take something that is not yours.
+thief,tên trộm,data/images/thief.png,noun,A thief is someone who quietly takes things that do not belong to them.
+advance,tiến lên,data/images/advance.png,verb,To advance is to go forward.
+athlete,vận động viên,data/images/athlete.png,noun,An athlete is a person who plays sports.
+average,trung bình,data/images/average.png,adj,"If something is average, it is at a normal level."
+behavior,hành vi,data/images/behavior.png,noun,Your behavior is the way you act.
+behind,phía sau,data/images/behind.png,noun,Behind means to be at the back of something.
+course,khóa học,data/images/course.png,noun,A course is a class in school.
+lower,hạ xuống,data/images/lower.png,verb,To lower something is to make it go down.
+match,khớp với,data/images/match.png,verb,To match is to be the same or similar.
+member,thành viên,data/images/member.png,noun,A member is a person who is part of a group.
+mental,thuộc tâm trí,data/images/mental.png,adj,"If something is mental, it has to do with your mind."
+passenger,hành khách,data/images/passenger.png,noun,"A passenger is a person who rides in a car, train, or airplane."
+personality,tính cách,data/images/personality.png,noun,Your personality is what you are like and how you behave.
+poem,bài thơ,data/images/poem.png,noun,A poem is a short kind of writing.
+pole,cột,data/images/pole.png,noun,A pole is a long thin stick made of wood or metal that supports things.
+remove,loại bỏ,data/images/remove.png,verb,To remove something is to take it away.
+safety,sự an toàn,data/images/safety.png,noun,Safety means to be the condition of being safe and free from danger.
+shoot,bắn,data/images/shoot.png,verb,To shoot is to fire something like a bullet at someone or something.
+sound,phát ra âm thanh,data/images/sound.png,verb,To sound means to make a noise.
+swim,bơi lội,data/images/swim.png,verb,To swim is to move through water.
+web,mạng nhện,data/images/web.png,noun,
+block,khối,data/images/block.png,noun,"A block is a solid piece of wood, stone or ice."
+cheer,reo hò,data/images/cheer.png,verb,To cheer is to give a loud shout of approval or encouragement.
+complex,phức tạp,data/images/complex.png,adj,"If something is complex, it has many small parts. It is hard to understand."
+critic,nhà phê bình,data/images/critic.png,noun,"A critic is someone who give their opinions about movies, books, plays."
+event,sự kiện,data/images/event.png,noun,"An event is something that happens, especially something important."
+exercise,tập thể dục,data/images/exercise.png,verb,To exercise is to run or play sports so that you can be healthy.
+fit,vừa vặn,data/images/fit.png,verb,"If something fits, it is small enough or the right size to go there."
+friendship,tình bạn,data/images/friendship.png,noun,Friendship is the relationship between people who are friends.
+guide,người hướng dẫn,data/images/guide.png,noun,A guide is someone who shows you where to go.
+lack,sự thiếu hụt,data/images/lack.png,noun,"If there is a lack of something, there is not enough of it."
+passage,hành lang,data/images/passage.png,noun,A passage is a long area with walls that goes from one place to another.
+perform,biểu diễn,data/images/perform.png,verb,To perform is to do something in front of people who watch.
+pressure,áp lực,data/images/pressure.png,noun,Pressure is what you apply to make someone do something.
+probable,có khả năng,data/images/probable.png,adj,"If something is probable, it is likely to happen."
+public,công cộng,data/images/public.png,adj,"If something is public, it is meant for everyone to use."
+strike,đánh,data/images/strike.png,verb,To strike someone or something is to hit them.
+support,ủng hộ,data/images/support.png,verb,To support something is to like it and help it be successful.
+task,nhiệm vụ,data/images/task.png,noun,A task is work that someone has to do.
+term,thuật ngữ,data/images/term.png,noun,A term is a word for something.
+unite,đoàn kết,data/images/unite.png,verb,To unite is to get together to do something.
+associate,liên kết,data/images/associate.png,verb,To associate means to connect something with a person or thing.
+environment,môi trường,data/images/environment.png,noun,The environment is the place where people work or live.
+factory,nhà máy,data/images/factory.png,noun,A factory is a building where things are made or put together.
+feature,đặc điểm,data/images/feature.png,noun,A feature is an important part of something.
+instance,ví dụ,data/images/instance.png,noun,An instance is an example of something.
+involve,tham gia,data/images/involve.png,verb,To involve means to be actively taking part in something.
+medicine,thuốc,data/images/medicine.png,noun,Medicine is something you take to feel better or treat an illness.
+mix,hỗn hợp,data/images/mix.png,noun,A mix is different things put together.
+organize,tổ chức,data/images/organize.png,verb,To organize is to plan or get ready for an event.
+period,giai đoạn,data/images/period.png,noun,A period is an amount of time when something happens.
+populate,sinh sống,data/images/populate.png,verb,"If people populate an area, they live there."
+produce,sản xuất,data/images/produce.png,verb,To produce something is to make or grow it.
+range,phạm vi,data/images/range.png,noun,A range is a number or a set of similar things.
+recognize,nhận ra,data/images/recognize.png,verb,To recognize something is to know it because you have seen it before.
+regular,đều đặn,data/images/regular.png,adj,"If something is regular, it happens often and in equal amounts of time."
+sign,biển báo,data/images/sign.png,noun,"A sign is a notice giving information, directions, a warning, etc."
+tip,đầu nhọn,data/images/tip.png,noun,A tip is a pointed end of something.
+tradition,truyền thống,data/images/tradition.png,noun,A tradition is something people have been doing for a long time.
+trash,rác,data/images/trash.png,noun,Trash is waste material or unwanted or worthless things.
+wide,rộng,data/images/wide.png,adj,"If something is wide, it is large from side to side."
+advice,lời khuyên,data/images/advice.png,noun,Advice is an opinion about what to do.
+along,dọc theo,data/images/along.png,noun,"Along means to move from one part of a road, river, etc. to another."
+attention,sự chú ý,data/images/attention.png,noun,"Attention is the notice, thought, or consideration of someone."
+attract,thu hút,data/images/attract.png,verb,To attract means to make a person or thing come closer or be interested.
+climb,leo trèo,data/images/climb.png,verb,To climb means to use your hands and feet to go up on something.
+drop,rơi xuống,data/images/drop.png,verb,To drop is to fall or allow something to fall.
+final,cuối cùng,data/images/final.png,adj,"If something is final, it is the last part."
+further,xa hơn,data/images/further.png,adj,Further is used to say something is from a distance or time.
+imply,ngụ ý,data/images/imply.png,verb,To imply something is to suggest it without saying it.
+maintain,duy trì,data/images/maintain.png,verb,To maintain means to make something stay the same.
+neither,không cái nào,data/images/neither.png,adv,You use neither to connect two negative statements.
+otherwise,nếu không,data/images/otherwise.png,adv,Otherwise means different or in another way.
+physical,thể chất,data/images/physical.png,adj,"If something is physical, it is related to your body and not your mind."
+prove,chứng minh,data/images/prove.png,verb,To prove something is to show that it is true.
+react,phản ứng,data/images/react.png,verb,To react is to act in a certain way because of something that happened.
+ride,cưỡi,data/images/ride.png,verb,"To ride something is to travel on it. You can ride an animal, a bike, etc."
+situated,nằm ở,data/images/situated.png,adj,"If something is situated somewhere, it is in that place."
+society,xã hội,data/images/society.png,noun,Society is people and the way that they live.
+standard,tiêu chuẩn,data/images/standard.png,noun,A standard is what people consider normal or good.
+suggest,đề xuất,data/images/suggest.png,verb,To suggest something means to give an idea or plan about it.
+actually,thực ra,data/images/actually.png,adv,Actually means in fact or really.
+bite,cắn,data/images/bite.png,noun,Bite is the act of using your teeth to cut and tear into something.
+coast,bờ biển,data/images/coast.png,noun,The coast is the land by an ocean.
+deal,thỏa thuận,data/images/deal.png,noun,A deal is an agreement that you have with another person.
+desert,sa mạc,data/images/desert.png,noun,The desert is an area of land without many plants or water.
+earthquake,động đất,data/images/earthquake.png,noun,An earthquake is a shaking movement of the ground.
+effective,hiệu quả,data/images/effective.png,adj,"If something is effective, it works well."
+examine,kiểm tra kỹ,data/images/examine.png,verb,To examine something is to look at it carefully.
+false,sai,data/images/false.png,adj,"If something is false, it is not correct."
+gift,món quà,data/images/gift.png,noun,A gift is something you give someone.
+hunger,cơn đói,data/images/hunger.png,noun,Hunger is the feeling that you get when you need to eat.
+imagine,tưởng tượng,data/images/imagine.png,verb,To imagine something is to think of it in your mind.
+journey,chuyến đi dài,data/images/journey.png,noun,A journey is a long trip.
+puzzle,điều bí ẩn,data/images/puzzle.png,noun,A puzzle is something that is hard to understand.
+quite,khá là,data/images/quite.png,adv,Quite is used to say that something is complete or very much.
+rather,thà,data/images/rather.png,adv,Rather is used when you want to do one thing but not the other.
+specific,cụ thể,data/images/specific.png,adj,"If something is specific, it is precise or exact."
+tour,chuyến tham quan,data/images/tour.png,noun,A tour is a short trip in which you see many sights.
+trip,chuyến đi,data/images/trip.png,noun,A trip is a journey to a certain place.
+value,giá trị,data/images/value.png,noun,"If something has value, it is worth a lot of money."
+band,ban nhạc,data/images/band.png,noun,A band is a group of people who play music.
+barely,hầu như không,data/images/barely.png,adv,"Barely means by the smallest amount, almost not."
+boring,nhàm chán,data/images/boring.png,adj,"If something is boring, it is not fun."
+cancel,hủy bỏ,data/images/cancel.png,verb,To cancel means to decide that an event or a request will not happen.
+driveway,đường lái xe vào nhà,data/images/driveway.png,noun,A driveway is a short private road that leads to a person’s home.
+garbage,rác thải,data/images/garbage.png,noun,"Garbage is waste material like unwanted or spoiled food, bottles, paper, etc."
+instrument,nhạc cụ,data/images/instrument.png,noun,An instrument is something designed to do a certain task like music.
+list,danh sách,data/images/list.png,noun,A list is a record of information printed with an item on each line.
+magic,phép thuật,data/images/magic.png,noun,Magic is the power to do impossible things.
+message,tin nhắn,data/images/message.png,noun,A message is a set of words that you send to someone.
+notice,nhận ra,data/images/notice.png,verb,To notice something is to see it for the first time.
+own,sở hữu,data/images/own.png,verb,To own something means to have it. That thing belongs to you.
+predict,dự đoán,data/images/predict.png,verb,To predict something is to say that it will happen.
+professor,giáo sư,data/images/professor.png,noun,A professor is a person who teaches in college.
+rush,vội vàng,data/images/rush.png,verb,To rush is to go somewhere or do something very quickly.
+schedule,lịch trình,data/images/schedule.png,noun,A schedule is a plan that tells you when to do things.
+share,chia sẻ,data/images/share.png,verb,To share something is to give some of it to another person.
+stage,sân khấu,data/images/stage.png,noun,A stage is a place where actors or musicians act or sing.
+storm,bão,data/images/storm.png,noun,A storm is very bad weather. There is a lot of rain or snow.
+within,bên trong,data/images/within.png,noun,You use within to say that something is inside another thing.
+advertise,quảng cáo,data/images/advertise.png,verb,"To advertise is to tell people about something on TV, radio, etc."
+assign,giao nhiệm vụ,data/images/assign.png,verb,To assign something to someone is to tell them to do it.
+audience,khán giả,data/images/audience.png,noun,An audience is a group of people who watch something together.
+breakfast,bữa sáng,data/images/breakfast.png,noun,Breakfast is the first meal of the day.
+competition,cuộc thi,data/images/competition.png,noun,A competition is a contest to see who is the best at something.
+cool,mát mẻ,data/images/cool.png,adj,"If the weather is cool, it is a little bit cold."
+gain,đạt được,data/images/gain.png,verb,"If you gain something, you get more of it."
+importance,tầm quan trọng,data/images/importance.png,noun,Importance means the quality or condition of being needed or valued.
+knowledge,kiến thức,data/images/knowledge.png,noun,Knowledge is information that you have about something.
+major,quan trọng,data/images/major.png,adj,"If something is major, it is big or important."
+mean,độc ác,data/images/mean.png,adj,Mean describes someone who is unkind or cruel.
+prefer,thích hơn,data/images/prefer.png,verb,"If you prefer something, you want it more than something else."
+president,tổng thống,data/images/president.png,noun,A president is the leader of a country.
+progress,tiến bộ,data/images/progress.png,noun,Progress is the act of getting closer to doing or finishing something.
+respect,sự tôn trọng,data/images/respect.png,noun,Respect is a good opinion of someone because they are good.
+rich,giàu có,data/images/rich.png,adj,"Ifyou are rich, you have a lot of money."
+skill,kỹ năng,data/images/skill.png,noun,A skill is the knowledge and ability that allows you to do something well.
+somehow,bằng cách nào đó,data/images/somehow.png,adv,Somehow means in a way or by some means which is not known.
+strength,sức mạnh,data/images/strength.png,noun,Strength is the physical power that you have.
+vote,bỏ phiếu,data/images/vote.png,verb,To vote is to officially choose between two or more things.
+above,phía trên,data/images/above.png,noun,"If something is above, it is at a higher level than something else."
+ahead,phía trước,data/images/ahead.png,adv,"If something is ahead of something else, it is in front of it."
+amount,số lượng,data/images/amount.png,noun,An amount is how much there is of something.
+belief,niềm tin,data/images/belief.png,noun,A belief is a strong feeling that something is correct or true.
+center,trung tâm,data/images/center.png,noun,The center of something is the middle of it.
+common,phổ biến,data/images/common.png,adj,"If something is common, it happens often or there is much of it."
+cost,tốn kém,data/images/cost.png,verb,To cost is to require expenditure or payment.
+demonstrate,trình bày,data/images/demonstrate.png,verb,To demonstrate something is to show how it is done.
+different,khác biệt,data/images/different.png,adj,Different describes someone or something that is not the same as others.
+evidence,bằng chứng,data/images/evidence.png,noun,Evidence is a fact or thing that you use to prove something.
+honesty,sự trung thực,data/images/honesty.png,noun,Honesty means the quality of being truthful or honest.
+idiom,thành ngữ,data/images/idiom.png,noun,An idiom is a phrase with a meaning different from its words.
+independent,độc lập,data/images/independent.png,adj,"If something is independent, it is not controlled by something else."
+inside,bên trong,data/images/inside.png,noun,"Inside means the inner part, space or side of something."
+master,bậc thầy,data/images/master.png,noun,A master is a person who is very good at something.
+memory,ký ức,data/images/memory.png,noun,A memory is something you remember.
+proper,đúng đắn,data/images/proper.png,adj,"If something is proper, it is right."
+scan,xem xét kỹ,data/images/scan.png,verb,To scan something is to look at it very carefully.
+section,phần,data/images/section.png,noun,A section is a part of something larger.
+surface,bề mặt,data/images/surface.png,noun,The surface of something is the top part or outside of it.
