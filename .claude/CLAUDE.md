@@ -2,19 +2,30 @@
 
 ## Project
 
-**Quizlet 4000 Essential English Words Builder**
+**4000 Essential English Words — Scraper**
 
-A Python automation tool that scrapes the "4000 Essential English Words Book 1" web app (essentialenglish.review), extracts all vocabulary words and their associated images across all units, fetches Vietnamese translations via Google Translate, and creates a single Quizlet flashcard set via browser automation. Each card contains the English word, its image, and the Vietnamese translation.
+A Python tool that scrapes the *4000 Essential English Words* series from the
+essentialenglish.review web app. For a given book (`--book N`), it discovers all
+unit pages and, in a single pass per word, extracts the English word, its image,
+part of speech, and English definition. Output per book is `data/book_<N>.csv`
+(plus a JSON checkpoint and downloaded images).
 
-**Core Value:** Every word from Book 1 becomes a Quizlet card with image and Vietnamese translation — zero manual effort.
+Translation is **not** performed in this project — the CSV ships with an empty
+`translation` column for an external tool to fill in. (Earlier milestones
+included an in-house Vietnamese translation step and a Quizlet uploader; both
+were removed — see the Quick Tasks history in STATE.md.)
+
+**Core Value:** Every word from any book becomes a clean CSV row — word, image,
+POS, definition — ready for an external translator and any downstream use.
 
 ### Constraints
 
 - **Runtime**: Python 3.10+ — standard ecosystem for scraping/automation
-- **Quizlet access**: Requires user's Quizlet credentials (email + password) for browser automation login
-- **Google Translate**: Start with unofficial `googletrans` library; upgrade to official API if rate limits are hit
-- **Images**: Must be downloaded locally before attaching to Quizlet cards
-- **Reproducibility**: Scraped data must be cached so partial runs can resume without re-scraping
+- **Scope**: Scrape-only. No translation, no Quizlet upload, no credentials.
+- **Images**: Downloaded locally to `data/images/book_<N>/`.
+- **Reproducibility**: Scraped data is checkpointed (`data/book_<N>.json`) so
+  partial runs resume without re-scraping; the CSV exporter preserves any
+  existing `translation` column across re-runs.
 
 <!-- GSD:project-end -->
 
@@ -22,92 +33,56 @@ A Python automation tool that scrapes the "4000 Essential English Words Book 1" 
 
 ## Technology Stack
 
-## Recommended Stack
+### Web Scraping — Playwright (Chromium)
 
-### Web Scraping
+- The vocabulary content is JS-rendered, so a real browser engine is required.
+- Connects via Chrome DevTools Protocol directly — no driver version management.
+- Built-in `auto_wait` and robust selector handling for the SPA.
 
-- Connects via Chrome DevTools Protocol directly — no driver version management (`chromedriver` mismatch is the #1 Selenium pain point)
-- Built-in `auto_wait`: elements are waited for automatically — no `time.sleep()` needed
-- 2.9s average page load vs Selenium's 4.8s in benchmarks
-- 2% crash rate vs Selenium's 9%
-- Handles shadow DOM and modern JS frameworks natively
-- The same library handles both scraping (Phase 1) and Quizlet automation (Phase 3) — one dependency, one mental model
+### Image Handling — httpx (sync)
 
-### Translation
+- Streams image bytes to disk without loading the whole file into RAM.
+- Sync API is simpler and correct for this sequential workload (no async needed).
+- The downloader retries once on failure and picks the file extension from the
+  response `Content-Type`.
 
-- This is a ~600-word one-shot personal automation tool, not a production service
-- `googletrans` 4.0.2 (released January 2025) is free, requires no API key, no billing account, no GCP project setup
-- Single English words are well within the 15,000 character/request limit
-- Vietnamese (`vi`) is a first-class Google Translate language
-- The risk profile is acceptable: if Google blocks the IP mid-run, the cache (JSONL) means the tool resumes from where it left off, re-running only un-translated words
+### Data Persistence — JSON checkpoint + CSV export
 
-# Upgrade path — only if googletrans breaks:
+- `data/book_<N>.json` is the per-book checkpoint (a JSON array, rewritten after
+  each unit so an interruption leaves a valid file). Resume loads it into a
+  `{word: entry}` dict and re-scrapes any incomplete word or missing image.
+- `data/book_<N>.csv` is the deliverable, written via `csv.DictWriter` (safe
+  quoting). The exporter merges in any existing `translation` values by word so
+  re-running never clobbers an external translator's work.
 
-# Requires: GCP project, billing enabled, GOOGLE_APPLICATION_CREDENTIALS env var
+## Dependency List
 
-### Quizlet Automation
-
-### Image Handling
-
-- Supports streaming responses (`stream=True` equivalent) — streams image bytes to disk without loading the full file into RAM
-- HTTP/2 support (useful if the image CDN supports it)
-- Modern API nearly identical to `requests` — trivial migration
-- Actively maintained; `requests` is in low-maintenance mode
-- `aiohttp` is async-first. Adding `asyncio` event loop management for downloading 600 images sequentially adds complexity with no meaningful speedup for this use case. `httpx` sync is simpler and correct here.
-
-### Data Persistence
-
-- Human-readable — easy to inspect what was scraped, what was translated, what was uploaded
-- Zero dependencies
-- Trivially loadable: `[json.loads(l) for l in open("cache.jsonl")]`
-- **Corruption-resistant**: JSONL appends one record per line. A single JSON array file corrupts entirely if the process is killed mid-write; JSONL loses at most one line
-- Append-only writes are atomic at the line level
-- Resume logic is trivial: load all lines, build a set of already-processed word keys, skip them
-
-## Complete Dependency List
-
-# requirements.txt
+Runtime (`requirements.txt`): `playwright`, `httpx`.
+Dev (`requirements-dev.txt`): adds `pytest`.
 
 ## What NOT to Use
 
 | Library | Reason to Avoid |
 |---------|----------------|
-| `selenium` | Requires external browser drivers, slower, worse JS support, no benefit over Playwright |
-| `requests-html` | Abandoned since 2020, uses pyppeteer (unmaintained Puppeteer port), do not use |
-| `scrapy` | Framework-level overhead for a 30-unit scraper; correct for large crawls, wrong here |
-| `beautifulsoup4` + `requests` alone | Will not render the JavaScript that produces vocabulary content on the target site |
-| `deep-translator` | Stale since June 2023, adds abstraction with no benefit for this use case |
-| `googletrans==4.0.0rc1` | The release candidate pinned an incompatible `httpx` version (0.13.3), causes import errors |
-| `itscrystalline/quizlet-api` | Read-only; cannot create sets or upload images; do not install |
-| `pyquizlet` (tdomhan) | Read-only wrapper for deprecated API; do not install |
-| `aiohttp` | Async-first with no sync mode; adds unnecessary complexity for this sequential workload |
-| `pyppeteer` | Unmaintained Python port of Puppeteer; superseded entirely by Playwright |
-| `Pillow` | Not needed — images are downloaded as-is and uploaded as-is; no image processing required |
+| `selenium` | External browser drivers, slower, worse JS support; no benefit over Playwright |
+| `requests-html` | Abandoned since 2020 (unmaintained pyppeteer) |
+| `scrapy` | Framework overhead for a small per-book scraper; wrong fit here |
+| `beautifulsoup4` + `requests` alone | Will not render the JS that produces the vocabulary content |
+| `aiohttp` | Async-first; unnecessary complexity for this sequential workload |
+| `Pillow` | Images are downloaded as-is; no image processing required |
 
 ## Key Risks
 
-### Risk 1: Quizlet Plus subscription required for image upload (HIGH — potential project blocker)
+### Risk 1: essentialenglish.review structure changes (MEDIUM — ongoing)
 
-### Risk 2: Quizlet UI changes breaking Playwright selectors (HIGH — ongoing risk)
+Selectors (`.en-word`, `.en-pron`, `.en-desc`, `.wordlist-image img`) live in
+`common.py`. `recon.py --book N` re-confirms them and flags element-count
+mismatches; `scrape_unit` also warns at runtime if the four sets misalign.
 
-### Risk 3: googletrans blocking (MEDIUM — manageable with retry logic)
+### Risk 2: Per-book URL/selector drift across books (LOW)
 
-### Risk 4: essentialenglish.review site structure changes (LOW for now)
-
-### Risk 5: Quizlet card limit per set (LOW — verify)
-
-## Sources
-
-- [playwright PyPI page](https://pypi.org/project/playwright/) — version 1.60.0 confirmed
-- [Playwright vs Selenium comparison — Apify](https://blog.apify.com/playwright-vs-selenium/)
-- [Playwright vs Selenium — Scrapfly](https://scrapfly.io/blog/posts/playwright-vs-selenium)
-- [googletrans PyPI page](https://pypi.org/project/googletrans/) — version 4.0.2, Jan 2025
-- [deep-translator PyPI page](https://pypi.org/project/deep-translator/) — version 1.11.4, Jun 2023 (stale)
-- [itscrystalline/quizlet-api GitHub](https://github.com/itscrystalline/quizlet-api) — read-only, no creation capability
-- [HTTPX vs Requests vs AIOHTTP — Oxylabs](https://oxylabs.io/blog/httpx-vs-requests-vs-aiohttp)
-- [Playwright Stealth — Scrapfly](https://scrapfly.io/blog/posts/playwright-stealth-bypass-bot-detection)
-- [Playwright auth/storage state docs](https://playwright.dev/python/docs/auth)
-- [How to store scraped data — Roundproxies](https://roundproxies.com/blog/store-scraped-data/)
+Book URL is derived as `…/4000-essential-english-words-<N>/`. A new book may vary
+its markup — run `recon.py --book N` before a full scrape.
 
 <!-- GSD:stack-end -->
 
@@ -115,14 +90,45 @@ A Python automation tool that scrapes the "4000 Essential English Words Book 1" 
 
 ## Conventions
 
-Conventions not yet established. Will populate as patterns emerge during development.
+- **Shared helpers live in `common.py`.** Constants, selectors, the unit
+  extraction JS, pure helpers, `BookPaths`, and CSV export are centralized so
+  `scraper.py` and `recon.py` stay thin and a selector change is a one-file edit.
+- **Keep pure helpers dependency-free and tested.** Functions that don't need a
+  browser (URL/filename/POS parsing, paths, CSV export) take no third-party
+  imports; Playwright is lazy-imported inside `browser_page()` only. This keeps
+  `import common` cheap and lets `tests/` run without a browser or network.
+- **Per-book paths via `BookPaths(N)`** — never hardcode `data/words.*`.
+- **Skip-and-log, never abort.** One bad page/image is recorded in a failures
+  list and reported at the end; the run continues.
+- **Resume is correctness-gated**, not just presence-gated: a word is "done"
+  only if its entry is complete *and* the image file exists on disk.
+- Module named `common` (not `site`) to avoid shadowing the stdlib `site` module.
 <!-- GSD:conventions-end -->
 
 <!-- GSD:architecture-start source:ARCHITECTURE.md -->
 
 ## Architecture
 
-Architecture not yet mapped. Follow existing patterns found in the codebase.
+Scrape-only pipeline, one command:
+
+```
+recon.py ──(confirm selectors)──┐
+                                 │   common.py  (constants, selectors, pure
+scraper.py ──────────────────────┤   helpers, BookPaths, export_csv,
+   │                             │   browser_page[lazy Playwright])
+   │ discover_unit_urls(book)    │
+   │ scrape_unit  → {word, image_url, pos, definition}
+   │ download_image (httpx, retry, content-type ext)
+   │ save_words   → data/book_<N>.json  (checkpoint, per unit)
+   └ export_csv   → data/book_<N>.csv   (translation column left for ext. tool)
+```
+
+- Entry points: `scraper.py` (scrape + export) and `recon.py` (diagnostic).
+  Both take `--book N` (default 1) and `--headed` (or `HEADED=1`).
+- Data flow: unit pages → in-memory `{word: entry}` dict → JSON checkpoint →
+  CSV export. Images stream to `data/images/book_<N>/`.
+- Tests: `tests/test_common.py` exercises the pure helpers; `pyproject.toml`
+  sets `pythonpath = ["."]` so `pytest` resolves `import common` from the root.
 <!-- GSD:architecture-end -->
 
 <!-- GSD:skills-start source:skills/ -->

@@ -2,13 +2,13 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-current_phase: 03
-current_phase_name: Quizlet Uploader
-status: executing
-stopped_at: Phase 3 plans verified — ready for execution
-last_updated: "2026-06-21T14:06:31.216Z"
+current_phase: 01
+current_phase_name: Scraper (scrape-only)
+status: stable
+stopped_at: "Pivoted to scrape-only multi-book scraper — translation + Quizlet uploader removed"
+last_updated: "2026-06-24T03:30:00.000Z"
 last_activity: 2026-06-24
-last_activity_desc: "Completed quick task 260624-ea7: remove translation process (scrape-only)"
+last_activity_desc: "Completed quick task 260624-eu8: multi-book support + shared module + tests + doc realignment"
 progress:
   total_phases: 4
   completed_phases: 2
@@ -23,17 +23,22 @@ progress:
 
 See: .planning/PROJECT.md (updated 2026-06-21)
 
-**Core value:** Every word from Book 1 becomes a Quizlet card with image and Vietnamese translation — zero manual effort.
-**Current focus:** Phase 03 — Quizlet Uploader
+**Core value:** Every word from any book becomes a clean CSV row — word, image, POS, definition — ready for an external translator.
+**Current focus:** Scrape-only multi-book scraper (stable).
+
+> **Scope pivot (2026-06-24):** The original milestone (scrape → in-house Vietnamese
+> translation → Quizlet upload) was narrowed to **scrape-only**. The translation
+> process and `uploader.py` were removed (quick tasks 260624-ea7); translation is
+> now done by an external tool against `data/book_<N>.csv`. The phase structure in
+> ROADMAP.md (Phases 2–3) is superseded and no longer reflects the code.
 
 ## Current Position
 
-Phase: 03 (Quizlet Uploader) — EXECUTING
-Plan: 1 of 3
-Status: Executing Phase 03
-Last activity: 2026-06-24 — Completed quick task 260624-ea7: remove translation process (scrape-only)
+Pipeline: scrape-only, multi-book (`scraper.py --book N` → `data/book_<N>.csv`).
+Status: Stable. Book 1 data present (`data/book_1.csv`, 600 words, translations filled).
+Last activity: 2026-06-24 — Quick task 260624-eu8: multi-book support, shared `common.py`, tests, robustness, doc realignment.
 
-Progress: [████░░░░░░] 50% (Phase 1 + 2 complete — 3/3 plans)
+Codebase: `scraper.py`, `recon.py`, `common.py`, `tests/` (pytest, 31 passing).
 
 ## Performance Metrics
 
@@ -82,8 +87,10 @@ None yet.
 
 ### Blockers/Concerns
 
-- Phase 3 image upload: REMOVED FROM SCOPE — Quizlet bot detection blocks Playwright file chooser; images dropped, text cards only
-- Phase 1 (Scraper): DOM selectors confirmed via recon.py (01-01) — RESOLVED
+- None. Project is scrape-only and stable. Translation is external (fills the
+  `translation` column in `data/book_<N>.csv`).
+- Historical: translation process and Quizlet uploader removed (scope pivot,
+  2026-06-24). DOM selectors confirmed via recon.py — RESOLVED.
 
 ### Quick Tasks Completed
 
@@ -91,6 +98,7 @@ None yet.
 |---|-------------|------|--------|-----------|
 | 260624-dzv | Fix words.csv translations using POS and definition, concise 2-3 word Vietnamese | 2026-06-24 | 7994ee3 | [260624-dzv-fix-words-csv-translations-using-pos-and](./quick/260624-dzv-fix-words-csv-translations-using-pos-and/) |
 | 260624-ea7 | Remove translation process; fold enrichment + CSV export into scraper.py; drop uploader | 2026-06-24 | 4ddcc4b | [260624-ea7-refactor-remove-translation-process-merg](./quick/260624-ea7-refactor-remove-translation-process-merg/) |
+| 260624-eu8 | Multi-book support + shared common.py + tests + robustness + doc realignment | 2026-06-24 | 319b4c1 | [260624-eu8-multi-book-scraper-support-shared-module](./quick/260624-eu8-multi-book-scraper-support-shared-module/) |
 
 ## Deferred Items
 
@@ -100,13 +108,14 @@ None yet.
 
 ## Session Continuity
 
-**Resume file:** .planning/phases/03-quizlet-uploader/03-01-PLAN.md
+Project is scrape-only and stable — no phase work in flight.
 
-Last session: 2026-06-21T14:04:50.940Z
-Stopped at: Phase 3 plans verified — ready for execution
-Resume with:
-  /gsd-discuss-phase 3   (recommended — discuss Quizlet uploader before planning)
-  /gsd-plan-phase 3      (skip discuss, go straight to planning)
+Common next steps:
+  - Scrape another book:        `python scraper.py --book 2`
+  - Re-confirm selectors:       `python recon.py --book N`
+  - Run tests:                  `pytest`
+  - Translate `data/book_<N>.csv` with the external tool (fills `translation`).
 
-Key blocker before Phase 3:
-  Verify Quizlet Plus subscription supports image upload — this was flagged as HIGH risk in PROJECT.md
+Note: ROADMAP.md still describes the old translation/upload phases and is
+superseded by the scope pivot above — refresh it via `/gsd-new-milestone` if you
+want the roadmap to match the scrape-only scope.
