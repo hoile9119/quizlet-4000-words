@@ -8,7 +8,7 @@ status: executing
 stopped_at: Phase 3 plans verified — ready for execution
 last_updated: "2026-06-21T14:06:31.216Z"
 last_activity: 2026-06-24
-last_activity_desc: "Completed quick task 260624-dzv: fix words.csv translations"
+last_activity_desc: "Completed quick task 260624-ea7: remove translation process (scrape-only)"
 progress:
   total_phases: 4
   completed_phases: 2
@@ -31,7 +31,7 @@ See: .planning/PROJECT.md (updated 2026-06-21)
 Phase: 03 (Quizlet Uploader) — EXECUTING
 Plan: 1 of 3
 Status: Executing Phase 03
-Last activity: 2026-06-24 — Completed quick task 260624-dzv: fix words.csv translations
+Last activity: 2026-06-24 — Completed quick task 260624-ea7: remove translation process (scrape-only)
 
 Progress: [████░░░░░░] 50% (Phase 1 + 2 complete — 3/3 plans)
 
@@ -90,6 +90,7 @@ None yet.
 | # | Description | Date | Commit | Directory |
 |---|-------------|------|--------|-----------|
 | 260624-dzv | Fix words.csv translations using POS and definition, concise 2-3 word Vietnamese | 2026-06-24 | 7994ee3 | [260624-dzv-fix-words-csv-translations-using-pos-and](./quick/260624-dzv-fix-words-csv-translations-using-pos-and/) |
+| 260624-ea7 | Remove translation process; fold enrichment + CSV export into scraper.py; drop uploader | 2026-06-24 | 4ddcc4b | [260624-ea7-refactor-remove-translation-process-merg](./quick/260624-ea7-refactor-remove-translation-process-merg/) |
 
 ## Deferred Items
 
